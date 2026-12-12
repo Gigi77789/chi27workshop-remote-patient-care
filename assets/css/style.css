@@ -115,9 +115,9 @@ ul, ol { margin: 0; padding: 0; }
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 0 24px;
+  min-height: 48px; padding: 12px 24px;
   border: 1px solid transparent; border-radius: 999px;
-  font: 600 1rem/1 var(--font); text-decoration: none; cursor: pointer;
+  font: 600 1rem/1.25 var(--font); text-align: center; text-decoration: none; cursor: pointer;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .btn .icon { width: 20px; height: 20px; }
@@ -261,14 +261,28 @@ ul, ol { margin: 0; padding: 0; }
     #10263B 100%);
 }
 
-.hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* The hero is wider than the page body, so the title can run large. */
+.hero-content {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  max-width: calc(1360px + 2 * var(--gutter));
+  container-type: inline-size;
+}
 
+/* Three set lines on tablets and up. --title-fit is the longest line's width
+   divided by the font size, so that line just fills the hero. */
 .hero-title {
-  max-width: 16em;
-  font-size: clamp(2.125rem, 1.1rem + 3.3vw, 3.75rem);
-  line-height: 1.12; font-weight: 600; font-stretch: 112%;
+  --title-fit: 18.6;
+  font-size: clamp(1.875rem, calc(100cqi / var(--title-fit)), 5.5rem);
+  line-height: 1.1; font-weight: 600; font-stretch: 112%;
   letter-spacing: .005em; color: #fff;
   text-shadow: 0 2px 30px rgba(11, 26, 43, .55);
+}
+@media (min-width: 768px) {
+  .hero-line { display: block; white-space: nowrap; }
+}
+/* Phones cannot fit three lines, so the title wraps freely and a bit smaller. */
+@media (max-width: 767px) {
+  .hero-title { font-size: clamp(1.875rem, 8.4vw, 2.25rem); font-stretch: 108%; }
 }
 
 .hero-when {
@@ -335,46 +349,56 @@ main { overflow-x: clip; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { color: #fff; font-weight: 600; }
 
-/* Themes: five linked nodes, one column per theme on wide screens ---------- */
-.pathway { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.pathway::before {
-  /* From the first node's center to the last node's center. */
-  content: ""; position: absolute; top: 19px; left: 20px; right: calc(20% - 40px); height: 2px;
-  background: var(--navy-700); opacity: .35;
-}
-
-.stage { position: relative; padding-right: 20px; }
-.stage + .stage { padding-left: 20px; }
-.stage + .stage::before {
-  content: ""; position: absolute; left: 0; top: 64px; bottom: 0; width: 1px;
-  background: var(--rule-strong);
-}
-
-.stage-node {
-  position: relative; z-index: 1;
-  display: grid; place-items: center; width: 40px; height: 40px;
+/* Themes: five equal columns with no numbers or connecting line, because
+   the themes are parallel, not steps. One column on narrower screens. ------ */
+.themes { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.theme { padding: 0 22px; }
+.theme:first-child { padding-left: 0; }
+.theme:last-child { padding-right: 0; }
+.theme + .theme { border-left: 1px solid var(--rule-strong); }
+.theme-badge {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px;
   border-radius: 50%; background: var(--navy-900); color: #fff;
-  font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums;
-  box-shadow: 0 0 0 6px var(--linen);
 }
-
-.stage-icon { display: block; width: 28px; height: 28px; margin: 28px 0 14px; color: var(--navy-600); }
-.stage h3 { margin-bottom: 10px; font-size: 1.125rem; line-height: 1.28; }
-.stage > p { margin: 0; color: var(--slate); font-size: .9375rem; line-height: 1.6; }
+.theme-badge .icon { width: 25px; height: 25px; stroke-width: 1.6; }
+.theme h3 { margin-bottom: 10px; font-size: 1.125rem; line-height: 1.28; }
+.theme p { margin: 0; color: var(--slate); font-size: .9375rem; line-height: 1.6; }
 
 @media (max-width: 1099px) {
-  .pathway { grid-template-columns: minmax(0, 1fr); row-gap: 36px; max-width: 760px; margin-inline: auto; }
-  .pathway::before { top: 20px; bottom: 20px; left: 19px; right: auto; width: 2px; height: auto; }
-  .stage, .stage + .stage { padding: 0 0 0 64px; }
-  .stage + .stage::before { display: none; }
-  .pathway .stage-node { position: absolute; left: 0; top: 0; }
-  .stage-icon { margin: 6px 0 12px; }
-  .stage h3 { font-size: 1.1875rem; }
-  .stage > p { font-size: .96875rem; }
+  .themes { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }
+  .theme, .theme:first-child, .theme:last-child {
+    display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 20px; padding: 26px 0;
+  }
+  .theme:first-child { padding-top: 0; }
+  .theme:last-child { padding-bottom: 0; }
+  .theme + .theme { border-left: 0; border-top: 1px solid var(--rule-strong); }
+  .theme-badge { grid-row: 1 / span 2; margin: 0; }
+  .theme h3, .theme p { grid-column: 2; }
+  .theme h3 { font-size: 1.1875rem; }
+  .theme p { font-size: .96875rem; }
 }
 
-/* Call for proposals: one column, read top to bottom ----------------------- */
-.cfp { max-width: 720px; margin-inline: auto; }
+/* Call for proposals: the only section in this blue, so it stands out.
+   The call text sits on the blue; the practical details sit on a white card. */
+.section-cfp { background: #17497F; color: #fff; }
+.section-cfp h2 { color: #fff; }
+.section-cfp .head-mark {
+  --hm-line: rgba(220, 232, 245, .45);
+  --hm-a: var(--patient-l); --hm-b: var(--caregiver-l); --hm-c: #8DC2FF;
+}
+.section-cfp :focus-visible { outline-color: var(--link-on-dark); }
+.section-cfp .cfp :focus-visible { outline-color: var(--link); }
+
+.cfp-intro { max-width: 760px; margin: 0 auto clamp(36px, 5vw, 56px); }
+.cfp-intro p { color: #E2ECF7; font-size: clamp(1.0625rem, 1rem + .3vw, 1.21875rem); line-height: 1.7; }
+.cfp-intro p:last-child { margin-bottom: 0; }
+
+.cfp {
+  max-width: 760px; margin-inline: auto;
+  padding: clamp(28px, 4.5vw, 52px);
+  background: var(--paper); color: var(--ink); border-radius: var(--r-l);
+  box-shadow: 0 28px 60px -24px rgba(5, 18, 36, .55);
+}
 .cfp h3 { margin: 52px 0 16px; font-size: 1.3125rem; }
 .cfp h3:first-child { margin-top: 0; }
 .cfp-note { margin: 14px 0 0; color: var(--slate); }
@@ -456,9 +480,6 @@ main { overflow-x: clip; }
   background: var(--navy-900); color: #fff;
   font-size: 1.5rem; font-weight: 600; letter-spacing: .02em;
 }
-.avatar-tba { background: var(--paper); color: var(--navy-700); border: 1.5px dashed var(--rule-strong); }
-.avatar-tba .icon { width: 36px; height: 36px; }
-
 .people { list-style: none; }
 .people li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .people .avatar { margin-bottom: 14px; }
@@ -466,43 +487,6 @@ main { overflow-x: clip; }
 a.person-name:hover { color: var(--link); text-decoration: underline; }
 .person-role { margin-top: 4px; color: var(--slate); font-size: .875rem; }
 .person-aff { margin-top: 2px; color: var(--slate); font-size: .875rem; line-height: 1.4; }
-
-/* Keynote and panel: one row read left to right, keynote first ------------- */
-.lineup {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); grid-template-rows: auto auto;
-  column-gap: 48px; max-width: 1080px; margin-inline: auto;
-}
-/* Both groups share the label row, so all five faces line up. */
-.lineup-group { position: relative; display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; }
-.lineup-group + .lineup-group::before {
-  content: ""; position: absolute; left: -24px; top: 0; bottom: 0; width: 1px; background: var(--rule);
-}
-.lineup-label { margin-bottom: 28px; text-align: center; color: var(--slate); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
-.lineup-label span { color: var(--ink); }
-.people-lineup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
-.lineup-group + .lineup-group .people-lineup { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.people-lineup .avatar { width: 112px; height: 112px; font-size: 1.75rem; }
-.lineup-note { margin: 32px 0 0; text-align: center; color: var(--slate); font-size: .9375rem; }
-
-@media (max-width: 860px) {
-  .lineup { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 40px; max-width: 520px; }
-  .lineup-group { display: block; grid-row: auto; }
-  .lineup-group + .lineup-group::before { left: 0; right: 0; top: -20px; bottom: auto; width: auto; height: 1px; }
-  .lineup-label { margin-bottom: 18px; text-align: left; }
-  .people-lineup,
-  .lineup-group + .lineup-group .people-lineup { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .people-lineup li {
-    display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px;
-    justify-items: start; text-align: left;
-  }
-  .people-lineup .avatar { grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0; font-size: 1.125rem; }
-  .people-lineup .avatar-tba .icon { width: 26px; height: 26px; }
-  .people-lineup li > :not(.avatar) { grid-column: 2; }
-  .people-lineup .person-name { align-self: end; }
-  .people-lineup .person-aff { align-self: start; }
-  .people-lineup li:not(:has(.person-aff)) .person-name { grid-row: 1 / span 2; align-self: center; }
-  .lineup-note { text-align: left; max-width: 520px; margin-inline: auto; }
-}
 
 .people-organizers {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 24px;
@@ -591,8 +575,9 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .to-top .icon { width: 22px; height: 22px; }
 
 /* --------------------------------------------------------------------------
-   Motion: one entrance for the hero, then movement that follows the content:
-   the theme line draws node by node, and people and benefits arrive in order.
+   Motion: one entrance for the hero, a title that changes as the page
+   scrolls, then movement that follows the content: the five themes arrive
+   together, and benefits and organizers arrive in order.
    Active only with html.js-motion (set in <head>), so visitors without
    JavaScript or with reduced motion see the final state.
    -------------------------------------------------------------------------- */
@@ -606,39 +591,30 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .js-motion .hero-content > :nth-child(2) { animation-delay: .5s; }
 .js-motion .hero-content > :nth-child(3) { animation-delay: .65s; }
 
-/* Themes: the line draws from theme 1 to 5, and each theme arrives in turn. */
-.pathway .stage:nth-child(2) { --d: .25s; }
-.pathway .stage:nth-child(3) { --d: .5s; }
-.pathway .stage:nth-child(4) { --d: .75s; }
-.pathway .stage:nth-child(5) { --d: 1s; }
-.js-motion .pathway::before { transform: scaleX(0); transform-origin: left center; transition: transform 1.3s cubic-bezier(.45, 0, .2, 1); }
-.js-motion .pathway .stage-node {
-  opacity: 0; transform: scale(.4);
-  transition: opacity .3s ease, transform .55s cubic-bezier(.3, 1.5, .5, 1);
-  transition-delay: var(--d, 0s);
+/* Hero title: as the page scrolls, each line in turn goes from white to a
+   light blue and from semibold to regular. main.js sets --p from 0 to 1. */
+.js-motion .hero-line {
+  --lp: clamp(0, calc((var(--p, 0) - var(--line, 0) * .14) * 2.4), 1);
+  color: color-mix(in oklab, #fff, #A8CDF7 calc(var(--lp) * 100%));
 }
-.js-motion .pathway .stage > :not(.stage-node) {
-  opacity: 0; transform: translateY(14px);
-  transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: calc(var(--d, 0s) + .15s);
+@media (min-width: 768px) {
+  .js-motion .hero-line { font-weight: calc(600 - 200 * var(--lp)); }
 }
-.js-motion .pathway.in-view::before { transform: none; }
-.js-motion .pathway.in-view .stage-node,
-.js-motion .pathway.in-view .stage > * { opacity: 1; transform: none; }
 
-/* Groups: speakers, benefits, and organizers arrive one after another.
-   The panel starts one step after the keynote. */
-.lineup-group + .lineup-group .people-lineup { --offset: 1; }
+/* Themes: all five rise together, since none comes first. */
+.js-motion [data-reveal="together"] > * {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+}
+.js-motion [data-reveal="together"].in-view > * { opacity: 1; transform: none; }
+
+/* Groups: benefits and organizers arrive one after another. */
 .js-motion [data-reveal="stagger"] > * {
   opacity: 0; transform: translateY(18px);
   transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: calc((var(--i, 0) + var(--offset, 0)) * 80ms);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
 .js-motion [data-reveal="stagger"].in-view > * { opacity: 1; transform: none; }
-
-@media (max-width: 1099px) {
-  .js-motion .pathway::before { transform: scaleY(0); transform-origin: center top; }
-}
 
 /* --------------------------------------------------------------------------
    Motion and print
@@ -651,9 +627,9 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 @media print {
   .site-header, .hero-media, .hero::after, .to-top, .hero-actions { display: none; }
   .js-motion * { opacity: 1 !important; transform: none !important; }
-  .js-motion .pathway::before { transform: none !important; }
   .hero { min-height: 0; padding: 24px 0; background: #fff; color: #000; }
-  .hero-title, .hero-when span:first-child { color: #000; }
-  .section-dark { background: #fff; color: #000; }
-  .section-dark h2, .section-dark p, .paper-title, .prose strong { color: #000 !important; }
+  .hero-title, .hero-line, .hero-when span:first-child { color: #000 !important; }
+  .section-dark, .section-cfp { background: #fff; color: #000; }
+  .section-dark h2, .section-dark p, .section-cfp h2, .cfp-intro p, .paper-title, .prose strong { color: #000 !important; }
+  .cfp { box-shadow: none; padding: 0; }
 }

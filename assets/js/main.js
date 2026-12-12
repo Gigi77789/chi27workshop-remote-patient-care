@@ -80,7 +80,8 @@
 
   /* Motion ------------------------------------------------------------------
      Entrance and scroll motion are styled in CSS under html.js-motion. This
-     marks elements as they come into view and lets the hero photo drift. */
+     marks elements as they come into view, tells the hero title how far the
+     page has scrolled, and lets the hero photo drift. */
   function setupMotion() {
     window.__motionReady = true;
     if (!document.documentElement.classList.contains("js-motion")) return;
@@ -99,28 +100,33 @@
       },
       { rootMargin: "0px 0px -12% 0px", threshold: 0.2 }
     );
-    $$(".pathway, [data-reveal]").forEach((el) => io.observe(el));
+    $$("[data-reveal]").forEach((el) => io.observe(el));
 
-    // The photo scrolls a little slower than the page, like a fixed background.
     const hero = $(".hero");
     const media = $(".hero-media");
-    if (!hero || !media || !window.matchMedia("(min-width: 768px)").matches) return;
+    const title = $(".hero-title");
+    if (!hero || !media || !title) return;
+    // The photo scrolls a little slower than the page, like a fixed background.
+    const drifts = window.matchMedia("(min-width: 768px)").matches;
     let queued = false;
-    const drift = () => {
+    const update = () => {
       queued = false;
       const y = window.scrollY;
-      if (y <= hero.offsetHeight) media.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0)`;
+      const h = hero.offsetHeight;
+      // 0 at the top of the page, 1 once half the hero has scrolled away.
+      title.style.setProperty("--p", Math.min(1, y / (h * 0.5)).toFixed(3));
+      if (drifts && y <= h) media.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0)`;
     };
     window.addEventListener(
       "scroll",
       () => {
         if (queued) return;
         queued = true;
-        requestAnimationFrame(drift);
+        requestAnimationFrame(update);
       },
       { passive: true }
     );
-    drift();
+    update();
   }
 
   setupDates();

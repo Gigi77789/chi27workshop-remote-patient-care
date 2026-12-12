@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <script>
     /* Turn on entrance and scroll motion before first paint, unless the visitor
        prefers reduced motion. If main.js never runs, show everything. */
@@ -39,7 +39,6 @@
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2 2 0 0 1 7 3.5h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19.5a2 2 0 0 0 2 2h12v-4M9.5 8h5.5M9.5 11h3.5"/></symbol>
     <symbol id="i-poster" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="11.5" rx="1.75"/><path d="M8 7.5h8M8 11h5M9.5 15l-2 6M14.5 15l2 6"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4M4 21h16"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -66,7 +65,6 @@
           <li><a href="#about">About</a></li>
           <li><a href="#themes">Themes</a></li>
           <li><a href="#cfp">Call for proposals</a></li>
-          <li><a href="#speakers">Speakers</a></li>
           <li><a href="#organizers">Organizers</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -89,7 +87,11 @@
         sizes="100vw" width="2560" height="1706" alt="" fetchpriority="high" decoding="async">
     </div>
     <div class="container hero-content">
-      <h1 class="hero-title">A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies</h1>
+      <h1 class="hero-title">
+        <span class="hero-line" style="--line: 0">A Multimodal Interaction</span>
+        <span class="hero-line" style="--line: 1">Design Agenda for Future</span>
+        <span class="hero-line" style="--line: 2">Remote Patient Care Technologies</span>
+      </h1>
       <p class="hero-when">
         <span>ACM CHI 2027 Workshop</span>
         <span>May 10–14, 2027, Pittsburgh, PA, USA</span>
@@ -97,7 +99,7 @@
       <div class="hero-actions">
         <a class="btn btn-light" href="#cfp">Call for proposals</a>
         <a class="btn btn-outline-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read on arXiv
+          <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read our workshop proposal on arXiv for more details
         </a>
       </div>
     </div>
@@ -126,7 +128,7 @@
       </div>
     </section>
 
-    <!-- Themes -->
+    <!-- Themes: five parallel topics, none comes before another -->
     <section class="section section-tint" id="themes">
       <div class="container">
         <header class="section-head">
@@ -134,49 +136,48 @@
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
-        <ol class="pathway">
-          <li class="stage" id="theme-1">
-            <div class="stage-node"><span>1</span></div>
-            <svg class="icon stage-icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+        <ul class="themes" data-reveal="together">
+          <li class="theme" id="theme-1">
+            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
             <h3>Balancing data richness against downstream burden</h3>
             <p>Each added modality enriches the clinical picture but increases patient effort and clinical review work.</p>
           </li>
-          <li class="stage" id="theme-2">
-            <div class="stage-node"><span>2</span></div>
-            <svg class="icon stage-icon" aria-hidden="true"><use href="#i-chat-ai"/></svg>
+          <li class="theme" id="theme-2">
+            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-chat-ai"/></svg></span>
             <h3>Weighing the adoption and risks of patient-facing AI</h3>
             <p>AI can answer patients when clinicians are unavailable, but its outputs can be harmful or misaligned with clinical workflows.</p>
           </li>
-          <li class="stage" id="theme-3">
-            <div class="stage-node"><span>3</span></div>
-            <svg class="icon stage-icon" aria-hidden="true"><use href="#i-chart"/></svg>
+          <li class="theme" id="theme-3">
+            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
             <h3>Turning multimodal data into actionable understanding</h3>
             <p>Nurses, physicians, and caregivers each need the data in a form matched to their role.</p>
           </li>
-          <li class="stage" id="theme-4">
-            <div class="stage-node"><span>4</span></div>
-            <svg class="icon stage-icon" aria-hidden="true"><use href="#i-hub"/></svg>
+          <li class="theme" id="theme-4">
+            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-hub"/></svg></span>
             <h3>Coordinating roles and handoffs across care stakeholders</h3>
             <p>Coordination fails when no one knows who should act, and most systems overlook caregivers.</p>
           </li>
-          <li class="stage" id="theme-5">
-            <div class="stage-node"><span>5</span></div>
-            <svg class="icon stage-icon" aria-hidden="true"><use href="#i-home-lock"/></svg>
+          <li class="theme" id="theme-5">
+            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-home-lock"/></svg></span>
             <h3>Governing health data in shared homes</h3>
             <p>Several people share one system at home, yet consent rarely extends beyond the device owner.</p>
           </li>
-        </ol>
+        </ul>
       </div>
     </section>
 
-    <!-- Call for proposals -->
-    <section class="section" id="cfp">
+    <!-- Call for proposals: its own color, so it stands out from every other section -->
+    <section class="section section-cfp" id="cfp">
       <div class="container">
         <header class="section-head">
           <h2>Call for proposals</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-          <p class="section-lead">We welcome position papers and case studies from HCI researchers, designers, and practitioners working on remote patient care.</p>
         </header>
+
+        <div class="cfp-intro">
+          <p>Multimodal remote care technologies, such as wearables, smartphone tools, and conversational agents, are expanding rapidly, but each is typically designed for one stage of the care pathway without accounting for how its output reaches the next person who must act on it. This in-person workshop brings together HCI researchers, designers, and practitioners to develop a shared design agenda that connects these fragmented efforts into coherent care pathways.</p>
+          <p>We welcome 2–4 page position papers or case studies (ACM single-column format, references excluded). Submissions may address any aspect of multimodal interaction design for remote patient care, including balancing data richness against downstream burden, patient-facing AI adoption and risks, turning data into role-specific understanding, coordinating handoffs across care stakeholders, or governing health data in shared homes. At least two program committee members will review each submission. Accepted work will appear on the workshop website and in non-archival arXiv proceedings.</p>
+        </div>
 
         <div class="cfp">
           <h3>What to submit</h3>
@@ -211,7 +212,7 @@
     </section>
 
     <!-- If your paper is accepted -->
-    <section class="section section-tint" id="accepted" data-nav="cfp">
+    <section class="section" id="accepted" data-nav="cfp">
       <div class="container">
         <header class="section-head">
           <h2>If your paper is accepted</h2>
@@ -235,55 +236,6 @@
             <p>You can co-author our post-workshop white paper.</p>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- Keynote and panel -->
-    <section class="section" id="speakers">
-      <div class="container">
-        <header class="section-head">
-          <h2>Keynote and panel</h2>
-          <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-        </header>
-
-        <div class="lineup">
-          <div class="lineup-group">
-            <h3 class="lineup-label">Keynote</h3>
-            <ul class="people people-lineup" data-reveal="stagger">
-              <li>
-                <span class="avatar avatar-tba" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
-                <span class="person-name">To be announced</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="lineup-group">
-            <h3 class="lineup-label">Panel: <span>What should stay human in remote patient care?</span></h3>
-            <ul class="people people-lineup" data-reveal="stagger">
-              <li>
-                <span class="avatar" aria-hidden="true">TB</span>
-                <a class="person-name" href="https://www.khoury.northeastern.edu/people/timothy-bickmore/">Timothy Bickmore</a>
-                <span class="person-aff">Northeastern University</span>
-              </li>
-              <li>
-                <span class="avatar" aria-hidden="true">XX</span>
-                <a class="person-name" href="https://orsonxu.com/">Xuhai “Orson” Xu</a>
-                <span class="person-aff">Columbia University</span>
-              </li>
-              <li>
-                <span class="avatar" aria-hidden="true">SY</span>
-                <a class="person-name" href="https://lanayarosh.com/">Svetlana Yarosh</a>
-                <span class="person-aff">University of Minnesota</span>
-              </li>
-              <li>
-                <span class="avatar" aria-hidden="true">EC</span>
-                <a class="person-name" href="https://eunkyoungchoe.com/">Eun Kyoung Choe</a>
-                <span class="person-aff">University of Maryland</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p class="lineup-note">Panelists are tentative.</p>
       </div>
     </section>
 
@@ -315,19 +267,19 @@
             <span class="person-aff">Columbia University</span>
           </li>
           <li>
-            <span class="avatar" aria-hidden="true">WP</span>
+            <img class="avatar" src="assets/img/organizers/wanda_pratt.jpg" alt="" width="160" height="160" loading="lazy">
             <a class="person-name" href="https://ischool.uw.edu/people/faculty/wpratt">Wanda Pratt</a>
             <span class="person-role">Professor</span>
             <span class="person-aff">University of Washington</span>
           </li>
           <li>
-            <span class="avatar" aria-hidden="true">XX</span>
+            <img class="avatar" src="assets/img/organizers/xuhai_xu.jpg" alt="" width="160" height="160" loading="lazy">
             <a class="person-name" href="https://orsonxu.com/">Xuhai “Orson” Xu</a>
             <span class="person-role">Assistant professor</span>
             <span class="person-aff">Columbia University and Google Research</span>
           </li>
           <li>
-            <span class="avatar" aria-hidden="true">ZZ</span>
+            <img class="avatar" src="assets/img/organizers/zhan_zhang.jpg" alt="" width="160" height="160" loading="lazy">
             <a class="person-name" href="https://webpage.pace.edu/zzhang/">Zhan Zhang</a>
             <span class="person-role">Associate professor</span>
             <span class="person-aff">Pace University</span>
@@ -362,7 +314,7 @@
           </details>
           <details>
             <summary>Will accepted papers be published?</summary>
-            <p>Yes. Accepted papers are permanently published in digital proceedings, each with its own DOI.</p>
+            <p>Yes. Accepted papers appear on this website and in non-archival proceedings on arXiv, where each paper gets its own DOI.</p>
           </details>
           <details>
             <summary>Can I attend without submitting a paper?</summary>
@@ -398,7 +350,7 @@
           <p class="paper-authors">Menglin Zhao, Jingfei Huang, Zhihan Jiang, Wanda Pratt, Xuhai Xu, Zhan Zhang, and Dakuo Wang</p>
           <div class="paper-actions">
             <a class="btn btn-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read on arXiv
+              <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read our workshop proposal on arXiv for more details
             </a>
           </div>
         </div>
@@ -440,6 +392,6 @@
 
   <a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
