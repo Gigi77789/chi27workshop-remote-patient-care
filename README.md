@@ -23,11 +23,13 @@ Then open http://localhost:8801/.
 
 | What | Where |
 | --- | --- |
-| arXiv link | `ARXIV_ID` at the top of `assets/js/main.js`, e.g. `"2612.01234"`. Every arXiv button updates. While it is empty, the buttons scroll to the proposal section. |
+| arXiv link | https://arxiv.org/abs/2612.15872, written into `index.html` (header button, hero, proposal section, footer) |
 | Submission deadline countdown | `DEADLINE` in `assets/js/main.js` (AoE = UTC−12) |
-| Submission site, keynote speaker | `#cfp` and `#speakers` sections in `index.html` (both say "to be announced") |
-| Organizer photos | Add a square image to `assets/img/organizers/` and replace that person's `<span class="avatar">` initials with `<img class="avatar" src="…" alt="" width="160" height="160">` |
-| Figure 1 | `assets/img/figure1.jpg` (2235 px) and `figure1-1200.jpg`, rendered from the camera-ready PDF |
+| How to submit | Proposals are emailed to the address in `#cfp`; the same address is in `#contact` |
+| Keynote speaker, panelists | `#speakers` in `index.html`. The keynote says "To be announced" and the panelists are marked tentative |
+| Organizer or panelist photos | Add a square image to `assets/img/organizers/` and replace that person's `<span class="avatar">` initials with `<img class="avatar" src="…" alt="" width="160" height="160">` |
+| Figure 1 | `assets/img/figure1-2000.jpg` (the original image) and `figure1-1000.jpg` |
+| Schedule | Removed until the program is final. The earlier version is in commit `a514344` |
 | CSS or JS changes | Raise the `?v=` number on the `style.css` and `main.js` links in `index.html`, so browsers fetch the new files |
 
 ## Design notes
@@ -36,7 +38,8 @@ Then open http://localhost:8801/.
 - Header photo: "Downtown Pittsburgh from West Carson Street" by Jiuguang Wang, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PittsburghfromWestCarsonSt.jpg). It is resized to `assets/img/pittsburgh-{960,1600,2560}.jpg` and credited in the footer. Keep the credit if the photo stays.
 - Motion:
   - The photo fades in and settles while the hero text rises in, and the photo drifts slower than the page on wider screens.
-  - Further down, the theme pathway draws stage by stage, schedule time bars fill, and speaker and organizer cards arrive in order.
+  - The bottom half of the hero fades into the navy of the About section, so the photo has no hard edge.
+  - Further down, the line through the five themes draws node by node, and the accepted-paper benefits, speakers, and organizers arrive in order.
   - All of it is keyed to `html.js-motion`, which is set in `<head>` and skipped for visitors who prefer reduced motion.
-- The three stakeholder colors (patient orange, caregiver aqua, provider team blue) are categorical slots that pass color-vision-deficiency checks on both the navy and white surfaces. Use them only to mark those three roles.
+- The three stakeholder colors (patient orange, caregiver aqua, provider team blue) are categorical slots that pass color-vision-deficiency checks on both the navy and white surfaces. Use them only to mark those three roles. The submission deadline uses a separate, darker orange (`--deadline`) so it stands out with enough contrast.
 - The DOI (10.1145/3856832.3871988) does not resolve until the CHI 2027 proceedings are published.

@@ -7,13 +7,13 @@
   <meta name="description" content="A CHI 2027 workshop in Pittsburgh that brings together HCI researchers, designers, and practitioners to set a design agenda for multimodal remote patient care technologies that connect patients, caregivers, and clinicians.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies">
-  <meta property="og:description" content="CHI 2027 Workshop, May 10–14, 2027, Pittsburgh, PA, USA. Submissions due February 12, 2027 (AoE).">
+  <meta property="og:description" content="CHI 2027 Workshop, May 10–14, 2027, Pittsburgh, PA, USA. Proposals due February 12, 2027 (AoE).">
   <meta name="theme-color" content="#0B1A2B">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   <script>
     /* Turn on entrance and scroll motion before first paint, unless the visitor
        prefers reduced motion. If main.js never runs, show everything. */
@@ -36,9 +36,11 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M7.5 13.5v-3M12 13.5V8M16.5 13.5v-5M9 20.5h6M12 17v3.5"/></symbol>
     <symbol id="i-hub" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="2.75"/><circle cx="5" cy="5.5" r="2.25"/><circle cx="19" cy="5.5" r="2.25"/><circle cx="12" cy="20.5" r="2.25"/><path d="M6.6 7.1l3.4 3.4M17.4 7.1 14 10.5M12 15.25v3"/></symbol>
     <symbol id="i-home-lock" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v11h13V9"/><rect x="9.25" y="13.25" width="5.5" height="4.5" rx="1"/><path d="M10.5 13.25V12a1.5 1.5 0 0 1 3 0v1.25"/></symbol>
-    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4.5 9.5h12v4.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.8M8 3.5c-.8 1 .8 2 0 3M11.5 3.5c-.8 1 .8 2 0 3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2 2 0 0 1 7 3.5h12v14H7a2 2 0 0 0-2 2z"/><path d="M5 19.5a2 2 0 0 0 2 2h12v-4M9.5 8h5.5M9.5 11h3.5"/></symbol>
+    <symbol id="i-poster" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="11.5" rx="1.75"/><path d="M8 7.5h8M8 11h5M9.5 15l-2 6M14.5 15l2 6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13.5 6.5l4 4M4 21h16"/></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
@@ -63,15 +65,15 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#themes">Themes</a></li>
-          <li><a href="#cfp">Call for participation</a></li>
-          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#cfp">Call for proposals</a></li>
           <li><a href="#speakers">Speakers</a></li>
           <li><a href="#organizers">Organizers</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="btn-arxiv" data-arxiv href="#paper">arXiv</a>
+      <a class="btn-arxiv" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">arXiv</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -93,35 +95,34 @@
         <span>May 10–14, 2027, Pittsburgh, PA, USA</span>
       </p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="#cfp">Call for participation</a>
-        <a class="btn btn-outline-light" data-arxiv href="#paper">
+        <a class="btn btn-light" href="#cfp">Call for proposals</a>
+        <a class="btn btn-outline-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read on arXiv
         </a>
       </div>
-      <p class="hero-deadline">Submissions due February 12, 2027 (AoE). <span data-countdown></span></p>
     </div>
   </section>
 
   <main id="main">
 
     <!-- About -->
-    <section class="section section-dark" id="about">
+    <section class="section section-dark section-about" id="about">
       <div class="container">
         <header class="section-head">
           <h2>About the workshop</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
+        <figure class="figure-card">
+          <img src="assets/img/figure1-2000.jpg" srcset="assets/img/figure1-1000.jpg 1000w, assets/img/figure1-2000.jpg 2000w" sizes="(min-width: 1184px) 1076px, 92vw" width="2000" height="585" loading="lazy" decoding="async"
+            alt="Two-panel illustration. Left, design fragmentation: wearables, phones, and smart speakers send data separately to the patient and caregiver and to the provider team, with a broken link between the two groups. Problems are labeled: AI answers not verified, data captured but not reviewed, caregivers can be left out, patients have more burden, and data not reaching the right person. Right, connected care pathway: multimodal data flows into a shared, secured hub that links patient, caregiver, and provider team in both directions.">
+          <figcaption><strong>Figure 1.</strong> Remote care design today (left) and the connected care pathway this workshop works toward (right).</figcaption>
+        </figure>
+
         <div class="prose">
           <p>Remote patient care requires patients, caregivers, and clinicians to coordinate while the patient is at home. HCI researchers have built wearables, phone-based sensing, and conversational agents for this care, but each often addresses a single stage of the care pathway, with limited consideration of how its output reaches the next person who must act on it. We call this pattern <strong>design fragmentation</strong>.</p>
           <p>Advances in AI and multimodal sensing risk repeating it at greater scale: more data with no guarantee that it reaches the right person, and more AI responses, few of them integrated into clinical workflows. This workshop sets a design agenda for remote care technologies that span the full pathway, from data collection through clinical interpretation to coordinated action.</p>
         </div>
-
-        <figure class="figure-card">
-          <img src="assets/img/figure1.jpg" srcset="assets/img/figure1-1200.jpg 1200w, assets/img/figure1.jpg 2235w" sizes="(min-width: 1180px) 1080px, 94vw" width="2235" height="668" loading="lazy" decoding="async"
-            alt="Two-panel illustration. Left, design fragmentation: wearables, phones, and smart speakers send data separately to the patient and caregiver and to the provider team, with a broken link between the two groups. Problems are labeled: AI answers not verified, data captured but not reviewed, caregivers can be left out, patients have more burden, and data not reaching the right person. Right, connected care pathway: multimodal data flows into a shared, secured hub that links patient, caregiver, and provider team in both directions.">
-          <figcaption><strong>Figure 1.</strong> Remote care design today (left) and the connected care pathway this workshop works toward (right).</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -129,9 +130,8 @@
     <section class="section section-tint" id="themes">
       <div class="container">
         <header class="section-head">
-          <h2>Five themes along the care pathway</h2>
+          <h2>Five themes we want to discuss</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-          <p>Themes 1 to 4 follow the pathway from data collection to coordinated action, and each sets a discussion table in Session 2. Theme 5 applies to every stage.</p>
         </header>
 
         <ol class="pathway">
@@ -159,42 +159,46 @@
             <h3>Coordinating roles and handoffs across care stakeholders</h3>
             <p>Coordination fails when no one knows who should act, and most systems overlook caregivers.</p>
           </li>
-        </ol>
-
-        <div class="crosscut" id="theme-5">
-          <div class="crosscut-span" aria-hidden="true"><span>Applies to every stage</span></div>
-          <div class="crosscut-body">
-            <div class="stage-node stage-node-outline"><span>5</span></div>
+          <li class="stage" id="theme-5">
+            <div class="stage-node"><span>5</span></div>
             <svg class="icon stage-icon" aria-hidden="true"><use href="#i-home-lock"/></svg>
-            <div>
-              <h3>Governing health data in shared homes</h3>
-              <p>Several people share one system at home, yet consent rarely extends beyond the device owner.</p>
-            </div>
-          </div>
-        </div>
+            <h3>Governing health data in shared homes</h3>
+            <p>Several people share one system at home, yet consent rarely extends beyond the device owner.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Call for participation -->
+    <!-- Call for proposals -->
     <section class="section" id="cfp">
       <div class="container">
         <header class="section-head">
-          <h2>Call for participation</h2>
+          <h2>Call for proposals</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-          <p>We welcome position papers and case studies from HCI researchers, designers, and practitioners working on remote patient care.</p>
+          <p class="section-lead">We welcome position papers and case studies from HCI researchers, designers, and practitioners working on remote patient care.</p>
         </header>
 
         <div class="cfp">
+          <h3>What to submit</h3>
+          <ul class="plain-list">
+            <li><strong>Position paper:</strong> 2–4 pages on any aspect of multimodal interaction design for remote patient care, such as the <a href="#themes">five themes</a>.</li>
+            <li><strong>Case study:</strong> 2–4 pages describing a remote care situation, the technology involved, and the challenges that arose.</li>
+          </ul>
+          <p class="cfp-note">Use the <a href="https://chi2027.acm.org/chi-publication-formats/">ACM single-column template</a>. References do not count toward the page limit.</p>
+
+          <h3>How to submit</h3>
+          <p class="cfp-submit">Email your proposal as a PDF to <a href="mailto:zhao.mengl@northeastern.edu?subject=CHI%202027%20workshop%20proposal">zhao.mengl@northeastern.edu</a>.</p>
+
           <h3 id="dates">Key dates</h3>
           <ol class="dates">
-            <li data-until="2027-02-13T11:59:59Z">
+            <li class="dates-deadline" data-until="2027-02-13T11:59:59Z">
               <time datetime="2027-02-12">February 12, 2027</time>
               <span class="dates-what">Submission deadline</span>
               <span class="dates-status" data-countdown></span>
             </li>
             <li data-until="2027-03-13T11:59:59Z">
               <time datetime="2027-03-12">March 12, 2027</time>
-              <span class="dates-what">Notification</span>
+              <span class="dates-what">Authors notified of acceptance</span>
             </li>
             <li data-until="2027-05-15T04:00:00Z">
               <time datetime="2027-05-10">May 10–14, 2027</time>
@@ -202,80 +206,39 @@
             </li>
           </ol>
           <p class="fine">All deadlines are <a href="https://time.is/Anywhere_on_Earth">Anywhere on Earth</a> (AoE).</p>
-
-          <h3>What to submit</h3>
-          <ul class="plain-list">
-            <li><strong>Position paper:</strong> 2–4 pages on any aspect of multimodal interaction design for remote patient care, such as the <a href="#themes">five themes</a>.</li>
-            <li><strong>Case study:</strong> 2–4 pages describing a remote care situation, the technology involved, and the challenges that arose.</li>
-          </ul>
-          <p class="cfp-note">Use the <a href="https://chi2027.acm.org/chi-publication-formats/">ACM single-column template</a>. References do not count toward the page limit. The submission site will be announced here.</p>
-
-          <h3>If your paper is accepted</h3>
-          <p>You present a one-page poster during the coffee break, and your paper is posted on this website. Four to five papers are also selected for three-minute highlight talks.</p>
         </div>
       </div>
     </section>
 
-    <!-- Schedule -->
-    <section class="section section-tint" id="schedule">
+    <!-- If your paper is accepted -->
+    <section class="section section-tint" id="accepted" data-nav="cfp">
       <div class="container">
         <header class="section-head">
-          <h2>Schedule</h2>
+          <h2>If your paper is accepted</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-          <p>Two 90-minute sessions, in person at CHI 2027. Times count from the start of each session.</p>
         </header>
 
-        <div class="schedule">
-          <article class="session" aria-labelledby="s1-title">
-            <div class="session-head">
-              <h3 id="s1-title">Session 1: Knowledge sharing</h3>
-              <span class="session-length">90 minutes</span>
-            </div>
-            <div class="timebar" role="img" aria-label="Session 1 time allocation: introduction 5 minutes, keynote 35 minutes, panel 30 minutes, community highlights 20 minutes.">
-              <span class="seg" style="--min:5" data-item="s1-intro" data-tip="Introduction, 5 min"></span>
-              <span class="seg" style="--min:35" data-item="s1-keynote" data-tip="Keynote with Q&amp;A, 35 min"><b>Keynote</b></span>
-              <span class="seg" style="--min:30" data-item="s1-panel" data-tip="Panel discussion, 30 min"><b>Panel</b></span>
-              <span class="seg" style="--min:20" data-item="s1-highlights" data-tip="Community highlights, 20 min"><b>Highlights</b></span>
-            </div>
-            <div class="timescale" aria-hidden="true"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span></div>
-            <ol class="agenda">
-              <li id="s1-intro"><time>0:00–0:05</time><div><h4>Introduction</h4></div></li>
-              <li id="s1-keynote"><time>0:05–0:40</time><div><h4>Keynote with Q&amp;A</h4><p class="who">Speaker to be announced</p></div></li>
-              <li id="s1-panel"><time>0:40–1:10</time><div><h4>Panel: What should stay human in remote patient care?</h4><p class="who">Timothy Bickmore, Xuhai “Orson” Xu, Svetlana Yarosh, and Eun Kyoung Choe (tentative)</p></div></li>
-              <li id="s1-highlights"><time>1:10–1:30</time><div><h4>Community highlight talks and Q&amp;A</h4></div></li>
-            </ol>
-          </article>
-
-          <div class="break-row">
-            <svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg>
-            <h3>Coffee break and poster gallery walk</h3>
-          </div>
-
-          <article class="session" aria-labelledby="s2-title">
-            <div class="session-head">
-              <h3 id="s2-title">Session 2: Multimodal interaction design</h3>
-              <span class="session-length">90 minutes</span>
-            </div>
-            <p class="session-note">Each table works from a scenario card: a short care situation with one critical moment.</p>
-            <div class="timebar" role="img" aria-label="Session 2 time allocation: table formation 5 minutes, first design activity 20 minutes, second design activity 45 minutes, pitches and closing 20 minutes.">
-              <span class="seg" style="--min:5" data-item="s2-tables" data-tip="Table formation, 5 min"></span>
-              <span class="seg" style="--min:20" data-item="s2-act1" data-tip="Design activity 1, 20 min"><b>Activity 1</b></span>
-              <span class="seg" style="--min:45" data-item="s2-act2" data-tip="Design activity 2, 45 min"><b>Activity 2</b></span>
-              <span class="seg" style="--min:20" data-item="s2-pitch" data-tip="Pitches and closing, 20 min"><b>Pitches</b></span>
-            </div>
-            <div class="timescale" aria-hidden="true"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span></div>
-            <ol class="agenda">
-              <li id="s2-tables"><time>0:00–0:05</time><div><h4>Table formation by theme</h4></div></li>
-              <li id="s2-act1"><time>0:05–0:25</time><div><h4>Design activity 1: Identify the challenges</h4></div></li>
-              <li id="s2-act2"><time>0:25–1:10</time><div><h4>Design activity 2: Design the interaction</h4></div></li>
-              <li id="s2-pitch"><time>1:10–1:30</time><div><h4>Group pitches and closing</h4></div></li>
-            </ol>
-          </article>
-        </div>
+        <ul class="perks" data-reveal="stagger">
+          <li>
+            <span class="perk-badge" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+            <h3>Published with a DOI</h3>
+            <p>Your paper is permanently published in the digital proceedings with its own DOI, so others can cite it in the future.</p>
+          </li>
+          <li>
+            <span class="perk-badge" aria-hidden="true"><svg class="icon"><use href="#i-poster"/></svg></span>
+            <h3>Reserved seats and a poster spot</h3>
+            <p>You get reserved seats at the workshop and a poster spot at the gallery walk at CHI 2027.</p>
+          </li>
+          <li>
+            <span class="perk-badge" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+            <h3>Co-author the white paper</h3>
+            <p>You can co-author our post-workshop white paper.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Speakers -->
+    <!-- Keynote and panel -->
     <section class="section" id="speakers">
       <div class="container">
         <header class="section-head">
@@ -283,19 +246,20 @@
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
-        <div class="speakers-grid">
-          <article class="keynote">
-            <div class="avatar avatar-tba" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></div>
-            <h3>Keynote</h3>
-            <p class="keynote-name">Speaker to be announced</p>
-            <p>A 25-minute talk with 10 minutes of Q&amp;A.</p>
-          </article>
+        <div class="lineup">
+          <div class="lineup-group">
+            <h3 class="lineup-label">Keynote</h3>
+            <ul class="people people-lineup" data-reveal="stagger">
+              <li>
+                <span class="avatar avatar-tba" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
+                <span class="person-name">To be announced</span>
+              </li>
+            </ul>
+          </div>
 
-          <article class="panel">
-            <h3>Panel</h3>
-            <p class="panel-topic">What should stay human in remote patient care?</p>
-            <p>Tentative panelists</p>
-            <ul class="people people-panel" data-reveal="stagger">
+          <div class="lineup-group">
+            <h3 class="lineup-label">Panel: <span>What should stay human in remote patient care?</span></h3>
+            <ul class="people people-lineup" data-reveal="stagger">
               <li>
                 <span class="avatar" aria-hidden="true">TB</span>
                 <a class="person-name" href="https://www.khoury.northeastern.edu/people/timothy-bickmore/">Timothy Bickmore</a>
@@ -317,8 +281,9 @@
                 <span class="person-aff">University of Maryland</span>
               </li>
             </ul>
-          </article>
+          </div>
         </div>
+        <p class="lineup-note">Panelists are tentative.</p>
       </div>
     </section>
 
@@ -397,7 +362,7 @@
           </details>
           <details>
             <summary>Will accepted papers be published?</summary>
-            <p>They are posted on this website one week before the conference and, with authors’ consent, compiled into non-archival proceedings on arXiv.</p>
+            <p>Yes. Accepted papers are permanently published in digital proceedings, each with its own DOI.</p>
           </details>
           <details>
             <summary>Can I attend without submitting a paper?</summary>
@@ -415,10 +380,6 @@
             <summary>What happens after the workshop?</summary>
             <p>The organizers will lead a white paper on the outcomes, and participants who want to contribute can join as co-authors.</p>
           </details>
-          <details>
-            <summary>Who should I contact with questions?</summary>
-            <p>Email Menglin Zhao at <a href="mailto:zhao.mengl@northeastern.edu">zhao.mengl@northeastern.edu</a>.</p>
-          </details>
         </div>
       </div>
     </section>
@@ -431,45 +392,32 @@
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
-        <div class="paper-grid">
-          <div class="paper-meta">
-            <p class="paper-venue">CHI EA ’27, Pittsburgh, PA, USA</p>
-            <h3 class="paper-title">A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies</h3>
-            <p class="paper-authors">Menglin Zhao, Jingfei Huang, Zhihan Jiang, Wanda Pratt, Xuhai Xu, Zhan Zhang, and Dakuo Wang</p>
-            <div class="paper-actions">
-              <a class="btn btn-light" data-arxiv href="#paper">
-                <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read on arXiv
-              </a>
-            </div>
-            <p class="paper-note" data-arxiv-note>arXiv preprint coming soon.</p>
-            <p class="paper-doi">DOI <a href="https://doi.org/10.1145/3856832.3871988">10.1145/3856832.3871988</a> (active once the proceedings are published)</p>
+        <div class="paper-card">
+          <p class="paper-venue">CHI EA ’27, Pittsburgh, PA, USA</p>
+          <h3 class="paper-title">A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies</h3>
+          <p class="paper-authors">Menglin Zhao, Jingfei Huang, Zhihan Jiang, Wanda Pratt, Xuhai Xu, Zhan Zhang, and Dakuo Wang</p>
+          <div class="paper-actions">
+            <a class="btn btn-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read on arXiv
+            </a>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="bibtex">
-            <div class="bibtex-head">
-              <span>BibTeX</span>
-              <button class="copy-btn" type="button" data-copy="#bibtex-text">
-                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>
-              </button>
-            </div>
-<pre id="bibtex-text"><code>@inproceedings{zhao2027multimodal,
-  author    = {Zhao, Menglin and Huang, Jingfei and
-               Jiang, Zhihan and Pratt, Wanda and
-               Xu, Xuhai and Zhang, Zhan and Wang, Dakuo},
-  title     = {A Multimodal Interaction Design Agenda
-               for Future Remote Patient Care Technologies},
-  booktitle = {Proceedings of the Extended Abstracts of
-               the 2027 CHI Conference on Human Factors
-               in Computing Systems},
-  series    = {CHI EA '27},
-  year      = {2027},
-  location  = {Pittsburgh, PA, USA},
-  publisher = {ACM},
-  address   = {New York, NY, USA},
-  numpages  = {5},
-  doi       = {10.1145/3856832.3871988}
-}</code></pre>
-          </div>
+    <!-- Contact -->
+    <section class="section section-tint section-contact" id="contact">
+      <div class="container">
+        <header class="section-head">
+          <h2>Contact</h2>
+          <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
+        </header>
+
+        <div class="contact">
+          <p>Questions about the workshop or your proposal? Email Menglin Zhao.</p>
+          <a class="contact-email" href="mailto:zhao.mengl@northeastern.edu">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>zhao.mengl@northeastern.edu
+          </a>
         </div>
       </div>
     </section>
@@ -482,9 +430,9 @@
         <p>ACM CHI 2027 Workshop, May 10–14, 2027, Pittsburgh, PA, USA</p>
       </div>
       <ul class="footer-links">
-        <li><a data-arxiv href="#paper">arXiv</a></li>
+        <li><a href="https://arxiv.org/abs/2612.15872">arXiv</a></li>
         <li><a href="https://chi2027.acm.org/">CHI 2027</a></li>
-        <li><a href="mailto:zhao.mengl@northeastern.edu">Contact</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       <p class="credits">Layout adapted from the <a href="https://chi26workshop-human-agent-collaboration.hailab.io/">CHI 2026 Workshop on Human-Agent Collaboration</a> website. Header photo: <a href="https://commons.wikimedia.org/wiki/File:PittsburghfromWestCarsonSt.jpg">Downtown Pittsburgh from West Carson Street</a> by Jiuguang Wang, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, via Wikimedia Commons.</p>
     </div>
@@ -492,6 +440,6 @@
 
   <a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 
-  <script src="assets/js/main.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

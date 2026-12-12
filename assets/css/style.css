@@ -1,7 +1,7 @@
 /* ==========================================================================
    CHI 2027 Workshop: Multimodal remote patient care
    Layout follows the CHI 2026 Human-Agent Collaboration workshop site:
-   dark hero and about, centered section heads, schedule rows, organizer grid.
+   photo hero, dark about, centered section heads, organizer grid.
    ========================================================================== */
 
 :root {
@@ -31,8 +31,12 @@
   --caregiver-l: #00b894;
   --provider-l: #257de0;
 
+  /* Submission deadline: a darker orange that keeps 4.5:1 contrast on white */
+  --deadline: #c4500f;
+  --deadline-ink: #b84a10;
+  --deadline-tint: #FEF3EC;
+
   --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   --container: 1120px;
   --gutter: clamp(20px, 4vw, 32px);
@@ -121,7 +125,6 @@ ul, ol { margin: 0; padding: 0; }
 .btn-light:hover { background: var(--frost); }
 .btn-outline-light { border-color: rgba(232, 240, 246, .45); color: #fff; }
 .btn-outline-light:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
-.btn-block { display: flex; width: 100%; }
 
 /* --------------------------------------------------------------------------
    Header
@@ -211,14 +214,16 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 /* --------------------------------------------------------------------------
-   Hero: Pittsburgh at blue hour under a navy scrim, like the CHI 2026 site
+   Hero: Pittsburgh at blue hour under a navy scrim, like the CHI 2026 site.
+   Its lower part fades into the navy of the About section, so there is no
+   hard edge between the photo and the page.
    -------------------------------------------------------------------------- */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
   display: grid; align-items: center;
-  padding: calc(var(--header-h) + 40px) 0 88px;
-  background: var(--navy-950); color: var(--frost);
+  padding: calc(var(--header-h) + 40px) 0 clamp(112px, 17vh, 184px);
+  background: var(--navy-900); color: var(--frost);
 }
 
 .hero-media { position: absolute; inset: 0; z-index: -1; will-change: transform; }
@@ -229,8 +234,31 @@ ul, ol { margin: 0; padding: 0; }
 .hero-media::after {
   content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 65% 55% at 50% 52%, rgba(11, 26, 43, .55), rgba(11, 26, 43, 0) 72%),
-    linear-gradient(180deg, rgba(11, 26, 43, .72) 0%, rgba(11, 26, 43, .5) 42%, rgba(11, 26, 43, .58) 72%, rgba(11, 26, 43, .94) 100%);
+    radial-gradient(ellipse 65% 55% at 50% 50%, rgba(11, 26, 43, .55), rgba(11, 26, 43, 0) 72%),
+    linear-gradient(180deg, rgba(11, 26, 43, .72) 0%, rgba(11, 26, 43, .5) 42%, rgba(11, 26, 43, .56) 100%);
+}
+
+/* The fade sits on the hero, not on the drifting photo, so it never moves. */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1;
+  height: 50%; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(16, 38, 59, 0) 0%,
+    rgba(16, 38, 59, .013) 8.1%,
+    rgba(16, 38, 59, .049) 15.5%,
+    rgba(16, 38, 59, .104) 22.5%,
+    rgba(16, 38, 59, .175) 29%,
+    rgba(16, 38, 59, .259) 35.3%,
+    rgba(16, 38, 59, .352) 41.2%,
+    rgba(16, 38, 59, .45) 47.1%,
+    rgba(16, 38, 59, .55) 52.9%,
+    rgba(16, 38, 59, .648) 58.8%,
+    rgba(16, 38, 59, .741) 64.7%,
+    rgba(16, 38, 59, .825) 71%,
+    rgba(16, 38, 59, .896) 77.5%,
+    rgba(16, 38, 59, .951) 84.5%,
+    rgba(16, 38, 59, .987) 91.9%,
+    #10263B 100%);
 }
 
 .hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -253,9 +281,6 @@ ul, ol { margin: 0; padding: 0; }
 
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 
-.hero-deadline { margin: 22px 0 0; font-size: .9375rem; color: #D5E0EA; text-shadow: 0 1px 12px rgba(11, 26, 43, .7); }
-.hero-deadline [data-countdown] { white-space: nowrap; }
-
 /* --------------------------------------------------------------------------
    Sections
    -------------------------------------------------------------------------- */
@@ -273,6 +298,10 @@ main { overflow-x: clip; }
 .section-dark h2 { color: #fff; }
 .section-head p { margin: 0; color: var(--slate); }
 .section-dark .section-head p { color: var(--body-on-dark); }
+.section-head .section-lead {
+  color: var(--ink);
+  font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.375rem); line-height: 1.5;
+}
 
 /* Three linked nodes, one per stakeholder: the site's mark for a connected pathway. */
 .head-mark {
@@ -286,14 +315,11 @@ main { overflow-x: clip; }
   --hm-a: var(--patient); --hm-b: var(--caregiver); --hm-c: var(--provider);
 }
 
-/* About -------------------------------------------------------------------- */
-.prose { max-width: 68ch; margin-inline: auto; }
-.prose p { color: var(--body-on-dark); font-size: 1.125rem; line-height: 1.7; }
-.prose p:last-child { margin-bottom: 0; }
-.prose strong { color: #fff; font-weight: 600; }
+/* About: the hero fades into this section, so it needs less space on top. */
+.section-about { padding-top: clamp(24px, 4vw, 48px); }
 
 .figure-card {
-  margin: clamp(48px, 7vw, 80px) 0 0;
+  margin: 0 0 clamp(44px, 6vw, 72px);
   padding: clamp(10px, 2vw, 22px);
   background: #fff; border-radius: var(--r-l);
 }
@@ -304,20 +330,21 @@ main { overflow-x: clip; }
 }
 .figure-card figcaption strong { color: var(--ink); }
 
-/* Themes ------------------------------------------------------------------- */
-.pathway { list-style: none; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.prose { max-width: 68ch; margin-inline: auto; }
+.prose p { color: var(--body-on-dark); font-size: 1.125rem; line-height: 1.7; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: #fff; font-weight: 600; }
+
+/* Themes: five linked nodes, one column per theme on wide screens ---------- */
+.pathway { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pathway::before {
-  content: ""; position: absolute; top: 19px; left: 20px; right: 6px; height: 2px;
+  /* From the first node's center to the last node's center. */
+  content: ""; position: absolute; top: 19px; left: 20px; right: calc(20% - 40px); height: 2px;
   background: var(--navy-700); opacity: .35;
 }
-.pathway::after {
-  content: ""; position: absolute; top: 15px; right: 2px; width: 10px; height: 10px;
-  border-top: 2px solid var(--navy-700); border-right: 2px solid var(--navy-700);
-  transform: rotate(45deg); opacity: .55;
-}
 
-.stage { position: relative; padding-right: 24px; }
-.stage + .stage { padding-left: 24px; }
+.stage { position: relative; padding-right: 20px; }
+.stage + .stage { padding-left: 20px; }
 .stage + .stage::before {
   content: ""; position: absolute; left: 0; top: 64px; bottom: 0; width: 1px;
   background: var(--rule-strong);
@@ -330,56 +357,37 @@ main { overflow-x: clip; }
   font-weight: 600; font-size: 1rem; font-variant-numeric: tabular-nums;
   box-shadow: 0 0 0 6px var(--linen);
 }
-.stage-node-outline { background: var(--paper); color: var(--navy-900); border: 2px solid var(--navy-900); box-shadow: none; }
 
 .stage-icon { display: block; width: 28px; height: 28px; margin: 28px 0 14px; color: var(--navy-600); }
-.stage h3 { margin-bottom: 12px; font-size: 1.1875rem; line-height: 1.25; }
-.stage > p { color: var(--slate); font-size: .96875rem; line-height: 1.6; }
+.stage h3 { margin-bottom: 10px; font-size: 1.125rem; line-height: 1.28; }
+.stage > p { margin: 0; color: var(--slate); font-size: .9375rem; line-height: 1.6; }
 
-.stage > p:last-child { margin-bottom: 0; }
-
-.crosscut { margin-top: 48px; }
-.crosscut-span {
-  position: relative; height: 18px; margin-bottom: 34px;
-  border: 2px solid rgba(35, 72, 106, .4); border-top: 0; border-radius: 0 0 10px 10px;
-}
-.crosscut-span span {
-  position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
-  padding: 0 12px; background: var(--linen);
-  font-size: .875rem; font-weight: 600; color: var(--slate); white-space: nowrap;
-}
-.crosscut-body {
-  display: flex; align-items: center; gap: 20px;
-  padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px);
-  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-l);
-}
-.crosscut-body .stage-node { flex: none; }
-.crosscut-body .stage-icon { margin: 0; }
-.crosscut-body h3 { margin-bottom: 6px; font-size: 1.1875rem; line-height: 1.25; }
-.crosscut-body p { margin: 0; color: var(--slate); font-size: .96875rem; }
-
-@media (max-width: 1023px) {
-  .pathway { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+@media (max-width: 1099px) {
+  .pathway { grid-template-columns: minmax(0, 1fr); row-gap: 36px; max-width: 760px; margin-inline: auto; }
   .pathway::before { top: 20px; bottom: 20px; left: 19px; right: auto; width: 2px; height: auto; }
-  .pathway::after { display: none; }
   .stage, .stage + .stage { padding: 0 0 0 64px; }
   .stage + .stage::before { display: none; }
   .pathway .stage-node { position: absolute; left: 0; top: 0; }
   .stage-icon { margin: 6px 0 12px; }
-  .stage > p { max-width: 68ch; }
-
-  .crosscut-span { display: none; }
-}
-@media (max-width: 520px) {
-  .crosscut-body { align-items: flex-start; gap: 16px; }
+  .stage h3 { font-size: 1.1875rem; }
+  .stage > p { font-size: .96875rem; }
 }
 
-/* Call for participation: one column, read top to bottom ------------------- */
+/* Call for proposals: one column, read top to bottom ----------------------- */
 .cfp { max-width: 720px; margin-inline: auto; }
 .cfp h3 { margin: 52px 0 16px; font-size: 1.3125rem; }
 .cfp h3:first-child { margin-top: 0; }
 .cfp-note { margin: 14px 0 0; color: var(--slate); }
+.cfp-submit { margin: 0; }
+.cfp-submit a { font-weight: 600; }
 .fine { margin: 12px 0 0; color: var(--slate); font-size: .9375rem; }
+
+.plain-list { list-style: none; display: grid; gap: 10px; }
+.plain-list li { position: relative; padding-left: 20px; }
+.plain-list li::before {
+  content: ""; position: absolute; left: 2px; top: .62em;
+  width: 7px; height: 7px; border-radius: 2px; background: var(--navy-600);
+}
 
 .dates { list-style: none; border-top: 1px solid var(--rule); }
 .dates li {
@@ -403,113 +411,53 @@ main { overflow-x: clip; }
 }
 .dates-status:empty { display: none; }
 
-.plain-list { list-style: none; display: grid; gap: 10px; }
-.plain-list li { position: relative; padding-left: 20px; }
-.plain-list li::before {
-  content: ""; position: absolute; left: 2px; top: .62em;
-  width: 7px; height: 7px; border-radius: 2px; background: var(--navy-600);
+/* The submission deadline is the date people must not miss: orange until it passes. */
+.dates li.dates-deadline:not(.is-past) time,
+.dates li.dates-deadline:not(.is-past) .dates-what { color: var(--deadline); font-weight: 650; }
+.dates li.dates-deadline:not(.is-past)::before {
+  border-color: var(--deadline); background: var(--deadline); box-shadow: 0 0 0 4px var(--deadline-tint);
 }
+.dates li.dates-deadline .dates-status { background: var(--deadline-tint); color: var(--deadline-ink); }
 
 @media (max-width: 560px) {
   .dates time { flex-basis: 100%; }
 }
 
-/* Schedule ----------------------------------------------------------------- */
-.schedule { display: grid; gap: 16px; max-width: 920px; margin-inline: auto; }
-
-.session { padding: clamp(22px, 3vw, 32px); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-l); }
-.session-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-.session-head h3 { font-size: 1.3125rem; }
-.session-length { color: var(--slate); font-size: .9375rem; }
-.session-note { margin: 8px 0 0; color: var(--slate); font-size: .96875rem; }
-
-.timebar { display: flex; gap: 2px; height: 30px; margin-top: 20px; }
-.seg {
-  position: relative; flex: var(--min) 1 0; min-width: 8px;
-  display: flex; align-items: center; padding: 0 10px; overflow: visible;
-  background: var(--navy-700); color: #fff; font-size: .8125rem;
-  transition: background-color .15s ease;
+/* If your paper is accepted: three benefits, read left to right ------------ */
+.perks {
+  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1000px; margin-inline: auto;
 }
-.seg:first-child { border-radius: 4px 0 0 4px; }
-.seg:last-child { border-radius: 0 4px 4px 0; }
-.seg b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.seg.is-hot { background: #3D6E99; }
-.seg::after {
-  content: attr(data-tip);
-  position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 2;
-  padding: 6px 10px; border-radius: var(--r-s);
-  background: var(--navy-950); color: #fff; font-size: .8125rem; font-weight: 500; white-space: nowrap;
-  opacity: 0; transform: translate(-50%, 4px); pointer-events: none;
-  transition: opacity .15s ease, transform .15s ease;
+.perks li {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 0 clamp(20px, 3vw, 40px);
 }
-.seg.is-hot::after { opacity: 1; transform: translate(-50%, 0); }
-/* Keep the end tooltips inside the bar so they never widen the page. */
-.seg:first-child::after { left: 0; transform: translate(0, 4px); }
-.seg:last-child::after { left: auto; right: 0; transform: translate(0, 4px); }
-.seg:first-child.is-hot::after,
-.seg:last-child.is-hot::after { transform: none; }
-/* Hide a segment's label when the segment is too narrow to show it whole. */
-.seg { container-type: inline-size; }
-@container (max-width: 76px) {
-  .seg b { display: none; }
+.perks li + li { border-left: 1px solid var(--rule-strong); }
+.perk-badge {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px;
+  border-radius: 50%; background: var(--navy-900); color: #fff;
+}
+.perk-badge .icon { width: 26px; height: 26px; stroke-width: 1.6; }
+.perks h3 { margin-bottom: 8px; font-size: 1.1875rem; line-height: 1.3; }
+.perks p { max-width: 30ch; margin: 0; color: var(--slate); }
+
+@media (max-width: 760px) {
+  .perks { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .perks li { padding: 28px 0; }
+  .perks li:first-child { padding-top: 0; }
+  .perks li:last-child { padding-bottom: 0; }
+  .perks li + li { border-left: 0; border-top: 1px solid var(--rule-strong); }
 }
 
-.timescale {
-  display: flex; justify-content: space-between; margin-top: 6px;
-  color: var(--slate); font-size: .8125rem; font-variant-numeric: tabular-nums;
-}
-
-.agenda { list-style: none; margin-top: 18px; }
-.agenda li {
-  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px;
-  margin-inline: -12px; padding: 18px 12px;
-  border-top: 1px solid var(--rule);
-  transition: background-color .15s ease;
-}
-.agenda li.is-hot { background: var(--linen); }
-.agenda time { padding-top: 1px; color: var(--slate); font-weight: 600; font-size: .96875rem; font-variant-numeric: tabular-nums; }
-.agenda h4 { margin-bottom: 4px; font-size: 1.0625rem; }
-.agenda h4:last-child { margin-bottom: 0; }
-.agenda p { margin: 0; color: var(--slate); font-size: .96875rem; line-height: 1.55; }
-.agenda .who { margin-top: 8px; color: var(--ink); font-size: .9375rem; font-weight: 500; }
-
-.break-row {
-  display: flex; align-items: center; gap: 14px;
-  padding: 16px clamp(22px, 3vw, 32px);
-  border: 1px dashed var(--rule-strong); border-radius: var(--r-l);
-}
-.break-row .icon { width: 24px; height: 24px; color: var(--navy-600); }
-.break-row h3 { font-size: 1.0625rem; }
-
-@media (max-width: 640px) {
-  .agenda li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .seg { padding: 0 6px; }
-}
-
-/* Speakers ----------------------------------------------------------------- */
-.speakers-grid {
-  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
-  overflow: hidden; border: 1px solid var(--rule); border-radius: var(--r-l);
-}
-.keynote, .panel { padding: clamp(24px, 3.5vw, 40px); }
-.keynote { background: var(--linen); }
-.speakers-grid h3 { margin-bottom: 10px; color: var(--slate); font-size: .9375rem; }
-.keynote-name { margin: 0 0 12px; font-size: 1.5rem; font-weight: 600; font-stretch: 104%; line-height: 1.2; }
-.panel-topic {
-  margin-bottom: 14px;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); font-weight: 600; font-stretch: 104%;
-  line-height: 1.2; letter-spacing: 0; text-wrap: balance;
-}
-.keynote p:not(.keynote-name), .panel p:not(.panel-topic) { color: var(--slate); }
-
+/* People ------------------------------------------------------------------- */
 .avatar {
   display: grid; place-items: center; width: 88px; height: 88px; flex: none;
   border-radius: 50%; object-fit: cover;
   background: var(--navy-900); color: #fff;
   font-size: 1.5rem; font-weight: 600; letter-spacing: .02em;
 }
-.avatar-tba { margin-bottom: 20px; background: var(--paper); color: var(--navy-700); border: 1.5px dashed var(--rule-strong); }
-.avatar-tba .icon { width: 34px; height: 34px; }
+.avatar-tba { background: var(--paper); color: var(--navy-700); border: 1.5px dashed var(--rule-strong); }
+.avatar-tba .icon { width: 36px; height: 36px; }
 
 .people { list-style: none; }
 .people li { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -519,7 +467,42 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .person-role { margin-top: 4px; color: var(--slate); font-size: .875rem; }
 .person-aff { margin-top: 2px; color: var(--slate); font-size: .875rem; line-height: 1.4; }
 
-.people-panel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+/* Keynote and panel: one row read left to right, keynote first ------------- */
+.lineup {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); grid-template-rows: auto auto;
+  column-gap: 48px; max-width: 1080px; margin-inline: auto;
+}
+/* Both groups share the label row, so all five faces line up. */
+.lineup-group { position: relative; display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; }
+.lineup-group + .lineup-group::before {
+  content: ""; position: absolute; left: -24px; top: 0; bottom: 0; width: 1px; background: var(--rule);
+}
+.lineup-label { margin-bottom: 28px; text-align: center; color: var(--slate); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.lineup-label span { color: var(--ink); }
+.people-lineup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; }
+.lineup-group + .lineup-group .people-lineup { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.people-lineup .avatar { width: 112px; height: 112px; font-size: 1.75rem; }
+.lineup-note { margin: 32px 0 0; text-align: center; color: var(--slate); font-size: .9375rem; }
+
+@media (max-width: 860px) {
+  .lineup { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 40px; max-width: 520px; }
+  .lineup-group { display: block; grid-row: auto; }
+  .lineup-group + .lineup-group::before { left: 0; right: 0; top: -20px; bottom: auto; width: auto; height: 1px; }
+  .lineup-label { margin-bottom: 18px; text-align: left; }
+  .people-lineup,
+  .lineup-group + .lineup-group .people-lineup { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .people-lineup li {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px;
+    justify-items: start; text-align: left;
+  }
+  .people-lineup .avatar { grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0; font-size: 1.125rem; }
+  .people-lineup .avatar-tba .icon { width: 26px; height: 26px; }
+  .people-lineup li > :not(.avatar) { grid-column: 2; }
+  .people-lineup .person-name { align-self: end; }
+  .people-lineup .person-aff { align-self: start; }
+  .people-lineup li:not(:has(.person-aff)) .person-name { grid-row: 1 / span 2; align-self: center; }
+  .lineup-note { text-align: left; max-width: 520px; margin-inline: auto; }
+}
 
 .people-organizers {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 24px;
@@ -529,10 +512,6 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .people-organizers .avatar { width: 148px; height: 148px; margin-bottom: 18px; font-size: 2.25rem; }
 .people-organizers .person-name { font-size: 1.0625rem; }
 
-@media (max-width: 1023px) {
-  .speakers-grid { grid-template-columns: minmax(0, 1fr); }
-  .people-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-}
 @media (max-width: 760px) {
   .people-organizers li { width: calc((100% - 24px) / 2); }
   .people-organizers .avatar { width: 120px; height: 120px; font-size: 1.875rem; }
@@ -560,36 +539,29 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .faq-list details p { max-width: 70ch; margin: -4px 0 22px; padding-right: 38px; color: var(--slate); }
 
 /* Paper -------------------------------------------------------------------- */
-.paper-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+.paper-card { max-width: 760px; margin-inline: auto; text-align: center; }
 .paper-venue { margin-bottom: 10px; color: var(--mist); font-size: .9375rem; font-weight: 600; }
 .paper-title {
   margin-bottom: 14px; color: #fff;
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; font-stretch: 106%; line-height: 1.2;
 }
-.paper-authors { color: var(--body-on-dark); }
-.paper-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
-.paper-note, .paper-doi { margin-bottom: 6px; color: var(--mist); font-size: .9375rem; }
+.paper-authors { margin: 0; color: var(--body-on-dark); }
+.paper-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 
-.bibtex { overflow: hidden; border: 1px solid rgba(169, 188, 205, .16); border-radius: var(--r-l); background: var(--navy-950); }
-.bibtex-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 12px 10px 20px; border-bottom: 1px solid rgba(169, 188, 205, .14);
-  color: var(--mist); font-size: .875rem; font-weight: 600;
+/* Contact ------------------------------------------------------------------ */
+.section-contact { padding-block: clamp(64px, 8vw, 96px); }
+.section-contact .section-head { margin-bottom: 22px; }
+.contact { text-align: center; }
+.contact p { margin: 0 0 16px; color: var(--slate); font-size: 1.125rem; }
+.contact-email {
+  display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px;
+  border-bottom: 2px solid var(--rule-strong);
+  color: var(--ink); font-size: clamp(1.1875rem, 1rem + .7vw, 1.5rem); font-weight: 600;
+  text-decoration: none; overflow-wrap: anywhere;
+  transition: color .2s ease, border-color .2s ease;
 }
-.copy-btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
-  border: 1px solid rgba(169, 188, 205, .28); border-radius: 999px;
-  background: rgba(232, 240, 246, .08); color: #fff;
-  font: 600 .875rem/1 var(--font); cursor: pointer;
-  transition: background-color .2s ease;
-}
-.copy-btn:hover { background: rgba(232, 240, 246, .16); }
-.copy-btn .icon { width: 16px; height: 16px; }
-.bibtex pre { margin: 0; padding: 18px 20px 22px; overflow-x: auto; color: #DCE6EF; font: .8125rem/1.65 var(--mono); tab-size: 2; }
-
-@media (max-width: 1023px) {
-  .paper-grid { grid-template-columns: minmax(0, 1fr); }
-}
+.contact-email:hover { color: var(--link); border-color: var(--link); }
+.contact-email .icon { width: 24px; height: 24px; color: var(--navy-600); }
 
 /* Footer ------------------------------------------------------------------- */
 .site-footer { padding: 56px 0 44px; background: var(--navy-950); color: var(--mist); font-size: .9375rem; }
@@ -620,7 +592,7 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
    Motion: one entrance for the hero, then movement that follows the content:
-   the care pathway draws itself, time bars fill, people arrive in order.
+   the theme line draws node by node, and people and benefits arrive in order.
    Active only with html.js-motion (set in <head>), so visitors without
    JavaScript or with reduced motion see the final state.
    -------------------------------------------------------------------------- */
@@ -633,14 +605,13 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .js-motion .hero-content > * { animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; animation-delay: .35s; }
 .js-motion .hero-content > :nth-child(2) { animation-delay: .5s; }
 .js-motion .hero-content > :nth-child(3) { animation-delay: .65s; }
-.js-motion .hero-content > :nth-child(4) { animation-delay: .8s; }
 
-/* Themes: the line draws from stage 1 to 4, and each stage arrives in turn. */
-.pathway .stage:nth-child(2) { --d: .3s; }
-.pathway .stage:nth-child(3) { --d: .6s; }
-.pathway .stage:nth-child(4) { --d: .9s; }
+/* Themes: the line draws from theme 1 to 5, and each theme arrives in turn. */
+.pathway .stage:nth-child(2) { --d: .25s; }
+.pathway .stage:nth-child(3) { --d: .5s; }
+.pathway .stage:nth-child(4) { --d: .75s; }
+.pathway .stage:nth-child(5) { --d: 1s; }
 .js-motion .pathway::before { transform: scaleX(0); transform-origin: left center; transition: transform 1.3s cubic-bezier(.45, 0, .2, 1); }
-.js-motion .pathway::after { opacity: 0; transition: opacity .4s ease 1.2s; }
 .js-motion .pathway .stage-node {
   opacity: 0; transform: scale(.4);
   transition: opacity .3s ease, transform .55s cubic-bezier(.3, 1.5, .5, 1);
@@ -652,30 +623,20 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
   transition-delay: calc(var(--d, 0s) + .15s);
 }
 .js-motion .pathway.in-view::before { transform: none; }
-.js-motion .pathway.in-view::after { opacity: .55; }
 .js-motion .pathway.in-view .stage-node,
 .js-motion .pathway.in-view .stage > * { opacity: 1; transform: none; }
 
-.js-motion .crosscut { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-.js-motion .crosscut.in-view { opacity: 1; transform: none; }
-
-/* Schedule: each time bar fills segment by segment. */
-.js-motion .timebar .seg {
-  transform: scaleX(0); transform-origin: left center;
-  transition: transform .5s cubic-bezier(.3, .7, .2, 1), background-color .15s ease;
-  transition-delay: calc(var(--i, 0) * 140ms), 0s;
-}
-.js-motion .timebar.in-view .seg { transform: none; }
-
-/* People: speakers and organizers arrive one after another. */
+/* Groups: speakers, benefits, and organizers arrive one after another.
+   The panel starts one step after the keynote. */
+.lineup-group + .lineup-group .people-lineup { --offset: 1; }
 .js-motion [data-reveal="stagger"] > * {
   opacity: 0; transform: translateY(18px);
   transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: calc(var(--i, 0) * 80ms);
+  transition-delay: calc((var(--i, 0) + var(--offset, 0)) * 80ms);
 }
 .js-motion [data-reveal="stagger"].in-view > * { opacity: 1; transform: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1099px) {
   .js-motion .pathway::before { transform: scaleY(0); transform-origin: center top; }
 }
 
@@ -688,11 +649,11 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 }
 
 @media print {
-  .site-header, .hero-media, .to-top, .hero-actions { display: none; }
+  .site-header, .hero-media, .hero::after, .to-top, .hero-actions { display: none; }
   .js-motion * { opacity: 1 !important; transform: none !important; }
   .js-motion .pathway::before { transform: none !important; }
   .hero { min-height: 0; padding: 24px 0; background: #fff; color: #000; }
   .hero-title, .hero-when span:first-child { color: #000; }
-  .section-dark, .bibtex { background: #fff; color: #000; }
-  .section-dark h2, .section-dark p, .paper-title { color: #000 !important; }
+  .section-dark { background: #fff; color: #000; }
+  .section-dark h2, .section-dark p, .paper-title, .prose strong { color: #000 !important; }
 }
