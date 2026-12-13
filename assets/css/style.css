@@ -31,14 +31,28 @@
   --caregiver-l: #00b894;
   --provider-l: #257de0;
 
+  /* Five theme marks, one hue each, in this fixed order. Checked for color
+     vision deficiency and 3:1 contrast on the navy page; the navy icons on
+     them keep at least 4.7:1. */
+  --theme-1: #338ced;
+  --theme-2: #e76624;
+  --theme-3: #00a888;
+  --theme-4: #d28e05;
+  --theme-5: #e24d8b;
+
   /* Submission deadline: a darker orange that keeps 4.5:1 contrast on white */
   --deadline: #c4500f;
   --deadline-ink: #b84a10;
   --deadline-tint: #FEF3EC;
+  --deadline-line: #EFCDB8;
+
+  /* Highlighter for the one sentence authors must not miss */
+  --marker: #FFE07A;
 
   --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --container: 1120px;
+  --wide: 1360px;
   --gutter: clamp(20px, 4vw, 32px);
   --header-h: 72px;
   --r-s: 6px;
@@ -107,8 +121,7 @@ ul, ol { margin: 0; padding: 0; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 .hero :focus-visible,
 .site-header :focus-visible,
-.section-dark :focus-visible,
-.site-footer :focus-visible { outline-color: var(--link-on-dark); }
+.section-dark :focus-visible { outline-color: var(--link-on-dark); }
 
 /* --------------------------------------------------------------------------
    Buttons
@@ -127,7 +140,7 @@ ul, ol { margin: 0; padding: 0; }
 .btn-outline-light:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
 
 /* --------------------------------------------------------------------------
-   Header
+   Header: as wide as the hero, so the nav and the proposal link fit
    -------------------------------------------------------------------------- */
 .site-header {
   position: fixed; inset: 0 0 auto; z-index: 50;
@@ -135,6 +148,7 @@ ul, ol { margin: 0; padding: 0; }
   color: var(--frost);
   transition: background-color .25s ease, box-shadow .25s ease;
 }
+.site-header .container { max-width: calc(var(--wide) + 2 * var(--gutter)); }
 .site-header.is-scrolled,
 .nav-open .site-header {
   background: var(--navy-950);
@@ -152,13 +166,13 @@ ul, ol { margin: 0; padding: 0; }
   fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-.brand-text strong { font-size: .9375rem; font-weight: 650; }
-.brand-text span { font-size: .8125rem; color: var(--mist); }
+.brand-text strong { font-size: .9375rem; font-weight: 650; white-space: nowrap; }
+.brand-text span { font-size: .8125rem; color: var(--mist); white-space: nowrap; }
 
 .site-nav ul { list-style: none; display: flex; gap: 2px; }
 .site-nav a {
   position: relative; display: block; padding: 8px 10px;
-  color: rgba(232, 240, 246, .8); text-decoration: none;
+  color: rgba(232, 240, 246, .8); text-decoration: none; white-space: nowrap;
   font-size: .9375rem; font-weight: 500; border-radius: var(--r-s);
   transition: color .2s ease;
 }
@@ -169,20 +183,20 @@ ul, ol { margin: 0; padding: 0; }
   height: 2px; border-radius: 2px; background: currentColor;
 }
 
-.btn-arxiv {
-  display: inline-flex; align-items: center; height: 36px; padding: 0 16px;
-  border: 1px solid rgba(232, 240, 246, .4); border-radius: 999px;
-  color: #fff; font-weight: 600; font-size: .9375rem; text-decoration: none;
+.btn-proposal {
+  display: inline-flex; align-items: center; flex: none; height: 38px; padding: 0 18px;
+  border: 1px solid rgba(232, 240, 246, .42); border-radius: 999px;
+  color: #fff; font-weight: 600; font-size: .9375rem; white-space: nowrap; text-decoration: none;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.btn-arxiv:hover { background: #fff; border-color: #fff; color: var(--navy-950); }
+.btn-proposal:hover { background: #fff; border-color: #fff; color: var(--navy-950); }
 
 .nav-toggle { display: none; }
 
-@media (max-width: 1079px) {
+@media (max-width: 1139px) {
   .header-inner { gap: 12px; }
   .nav-toggle {
-    display: inline-grid; place-items: center; width: 44px; height: 44px;
+    display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px;
     margin-right: -10px; border: 0; border-radius: var(--r-s);
     background: transparent; color: #fff; cursor: pointer;
   }
@@ -208,9 +222,16 @@ ul, ol { margin: 0; padding: 0; }
   .site-nav a[aria-current]::after { display: none; }
 }
 
-@media (max-width: 520px) {
+/* Phones: drop the brand words before the proposal link, which matters more. */
+@media (max-width: 640px) {
   .brand-text span { display: none; }
-  .btn-arxiv { height: 34px; padding: 0 14px; }
+}
+@media (max-width: 560px) {
+  .brand-text { display: none; }
+  .btn-proposal { height: 36px; padding: 0 14px; font-size: .875rem; }
+}
+@media (max-width: 339px) {
+  .btn-proposal { display: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -264,15 +285,16 @@ ul, ol { margin: 0; padding: 0; }
 /* The hero is wider than the page body, so the title can run large. */
 .hero-content {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  max-width: calc(1360px + 2 * var(--gutter));
+  max-width: calc(var(--wide) + 2 * var(--gutter));
   container-type: inline-size;
 }
 
-/* Three set lines on tablets and up. --title-fit is the longest line's width
-   divided by the font size, so that line just fills the hero. */
+/* Three set lines on tablets and up. --title-fit is the hero's width divided
+   by the font size; the longest line needs 18.3, so 21.5 leaves it about 85%
+   of the hero's width. */
 .hero-title {
-  --title-fit: 18.6;
-  font-size: clamp(1.875rem, calc(100cqi / var(--title-fit)), 5.5rem);
+  --title-fit: 21.5;
+  font-size: clamp(1.875rem, calc(100cqi / var(--title-fit)), 4.75rem);
   line-height: 1.1; font-weight: 600; font-stretch: 112%;
   letter-spacing: .005em; color: #fff;
   text-shadow: 0 2px 30px rgba(11, 26, 43, .55);
@@ -280,20 +302,29 @@ ul, ol { margin: 0; padding: 0; }
 @media (min-width: 768px) {
   .hero-line { display: block; white-space: nowrap; }
 }
-/* Phones cannot fit three lines, so the title wraps freely and a bit smaller. */
+/* Phones cannot fit three lines at a readable size, so the title wraps. */
 @media (max-width: 767px) {
-  .hero-title { font-size: clamp(1.875rem, 8.4vw, 2.25rem); font-stretch: 108%; }
+  .hero-title { font-size: clamp(1.75rem, 8vw, 2.125rem); font-stretch: 108%; }
 }
 
 .hero-when {
   display: flex; flex-direction: column; gap: 4px;
-  margin: 30px 0 0;
+  margin: 28px 0 0;
   font-size: clamp(1.0625rem, .95rem + .45vw, 1.3125rem); line-height: 1.45;
   text-shadow: 0 1px 16px rgba(11, 26, 43, .6);
 }
 .hero-when span:first-child { color: #fff; font-weight: 600; letter-spacing: .02em; }
 
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+
+/* Photo credit, required by the photo's CC BY-SA license */
+.hero-credit {
+  position: absolute; right: var(--gutter); bottom: 14px; left: var(--gutter);
+  margin: 0; text-align: right;
+  color: rgba(169, 188, 205, .8); font-size: .75rem; line-height: 1.4;
+}
+.hero-credit a { color: inherit; }
+.hero-credit a:hover { color: #fff; }
 
 /* --------------------------------------------------------------------------
    Sections
@@ -309,27 +340,26 @@ main { overflow-x: clip; }
   font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.5rem);
   line-height: 1.15; font-weight: 600; font-stretch: 108%; letter-spacing: 0;
 }
-.section-dark h2 { color: #fff; }
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 { color: #fff; }
 .section-head p { margin: 0; color: var(--slate); }
 .section-dark .section-head p { color: var(--body-on-dark); }
-.section-head .section-lead {
-  color: var(--ink);
-  font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.375rem); line-height: 1.5;
-}
 
 /* Three linked nodes, one per stakeholder: the site's mark for a connected pathway. */
 .head-mark {
   --hm-line: var(--rule-strong);
   --hm-a: var(--patient-l); --hm-b: var(--caregiver-l); --hm-c: var(--provider-l);
   display: block; width: 56px; height: 14px; margin: 18px auto;
-  fill: none; stroke-width: 2; stroke-linecap: round;
+  fill: none; stroke-width: 2; stroke-linecap: round; overflow: visible;
 }
 .section-dark .head-mark {
   --hm-line: rgba(169, 188, 205, .4);
   --hm-a: var(--patient); --hm-b: var(--caregiver); --hm-c: var(--provider);
 }
 
-/* About: the hero fades into this section, so it needs less space on top. */
+/* About our workshop: one navy page that holds the overview and the five
+   themes. The hero fades into it, so it needs less space on top. ---------- */
 .section-about { padding-top: clamp(24px, 4vw, 48px); }
 
 .figure-card {
@@ -349,103 +379,103 @@ main { overflow-x: clip; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { color: #fff; font-weight: 600; }
 
-/* Themes: five equal columns with no numbers or connecting line, because
-   the themes are parallel, not steps. One column on narrower screens. ------ */
+.themes-block { margin-top: clamp(88px, 11vw, 136px); }
+.themes-title {
+  margin-bottom: clamp(40px, 5.5vw, 60px); text-align: center;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-stretch: 108%; line-height: 1.2;
+}
+
+/* Five equal columns with no numbers or connecting line, because the themes
+   are parallel, not steps. Each theme has its own badge color. */
 .themes { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .theme { padding: 0 22px; }
 .theme:first-child { padding-left: 0; }
 .theme:last-child { padding-right: 0; }
-.theme + .theme { border-left: 1px solid var(--rule-strong); }
+.theme + .theme { border-left: 1px solid rgba(169, 188, 205, .2); }
+.theme:nth-child(1) { --c: var(--theme-1); }
+.theme:nth-child(2) { --c: var(--theme-2); }
+.theme:nth-child(3) { --c: var(--theme-3); }
+.theme:nth-child(4) { --c: var(--theme-4); }
+.theme:nth-child(5) { --c: var(--theme-5); }
 .theme-badge {
-  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px;
-  border-radius: 50%; background: var(--navy-900); color: #fff;
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px;
+  border-radius: 50%; background: var(--c); color: var(--navy-950);
 }
-.theme-badge .icon { width: 25px; height: 25px; stroke-width: 1.6; }
-.theme h3 { margin-bottom: 10px; font-size: 1.125rem; line-height: 1.28; }
-.theme p { margin: 0; color: var(--slate); font-size: .9375rem; line-height: 1.6; }
+.theme-badge .icon { width: 27px; height: 27px; stroke-width: 1.8; }
+.theme h4 { margin-bottom: 10px; font-size: 1.125rem; line-height: 1.3; }
+.theme p { margin: 0; color: var(--body-on-dark); font-size: .9375rem; line-height: 1.6; }
 
 @media (max-width: 1099px) {
   .themes { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }
   .theme, .theme:first-child, .theme:last-child {
-    display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 20px; padding: 26px 0;
+    display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 20px; padding: 26px 0;
   }
   .theme:first-child { padding-top: 0; }
   .theme:last-child { padding-bottom: 0; }
-  .theme + .theme { border-left: 0; border-top: 1px solid var(--rule-strong); }
+  .theme + .theme { border-left: 0; border-top: 1px solid rgba(169, 188, 205, .2); }
   .theme-badge { grid-row: 1 / span 2; margin: 0; }
-  .theme h3, .theme p { grid-column: 2; }
-  .theme h3 { font-size: 1.1875rem; }
+  .theme h4, .theme p { grid-column: 2; }
+  .theme h4 { font-size: 1.1875rem; }
   .theme p { font-size: .96875rem; }
 }
 
-/* Call for proposals: the only section in this blue, so it stands out.
-   The call text sits on the blue; the practical details sit on a white card. */
-.section-cfp { background: #17497F; color: #fff; }
-.section-cfp h2 { color: #fff; }
-.section-cfp .head-mark {
-  --hm-line: rgba(220, 232, 245, .45);
-  --hm-a: var(--patient-l); --hm-b: var(--caregiver-l); --hm-c: #8DC2FF;
-}
-.section-cfp :focus-visible { outline-color: var(--link-on-dark); }
-.section-cfp .cfp :focus-visible { outline-color: var(--link); }
+/* Call for proposals: white after the navy pages above. One column: the call,
+   how to submit, and the deadline in its own box. ------------------------- */
+.cfp { max-width: 760px; margin-inline: auto; }
+.cfp-text p,
+.cfp h3 + p { font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.75; }
+.cfp-text p:last-child { margin-bottom: 0; }
+.cfp h3 { margin: 52px 0 12px; font-size: 1.3125rem; }
+.cfp h3 + p { margin: 0; }
 
-.cfp-intro { max-width: 760px; margin: 0 auto clamp(36px, 5vw, 56px); }
-.cfp-intro p { color: #E2ECF7; font-size: clamp(1.0625rem, 1rem + .3vw, 1.21875rem); line-height: 1.7; }
-.cfp-intro p:last-child { margin-bottom: 0; }
-
-.cfp {
-  max-width: 760px; margin-inline: auto;
-  padding: clamp(28px, 4.5vw, 52px);
-  background: var(--paper); color: var(--ink); border-radius: var(--r-l);
-  box-shadow: 0 28px 60px -24px rgba(5, 18, 36, .55);
-}
-.cfp h3 { margin: 52px 0 16px; font-size: 1.3125rem; }
-.cfp h3:first-child { margin-top: 0; }
-.cfp-note { margin: 14px 0 0; color: var(--slate); }
-.cfp-submit { margin: 0; }
-.cfp-submit a { font-weight: 600; }
-.fine { margin: 12px 0 0; color: var(--slate); font-size: .9375rem; }
-
-.plain-list { list-style: none; display: grid; gap: 10px; }
-.plain-list li { position: relative; padding-left: 20px; }
-.plain-list li::before {
-  content: ""; position: absolute; left: 2px; top: .62em;
-  width: 7px; height: 7px; border-radius: 2px; background: var(--navy-600);
+/* A highlighter stroke over the lower part of the line */
+.hl {
+  padding: 0 .12em; color: var(--ink); font-weight: 650;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 66%;
 }
 
-.dates { list-style: none; border-top: 1px solid var(--rule); }
-.dates li {
-  position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
-  padding: 16px 0 16px 30px; border-bottom: 1px solid var(--rule);
+/* The deadline box: a calendar page beside what is due */
+.deadline {
+  display: flex; align-items: center; gap: clamp(18px, 3vw, 26px);
+  max-width: 520px; padding: 18px 24px 18px 18px;
+  border: 1px solid var(--deadline-line); border-radius: var(--r-l);
+  background: var(--paper);
 }
-.dates li::before {
-  content: ""; position: absolute; left: 2px; top: calc(16px + .8em - 6px);
-  width: 12px; height: 12px; border-radius: 50%;
-  border: 2px solid var(--navy-600); background: var(--paper);
+.deadline-tile {
+  display: flex; flex-direction: column; align-items: center; flex: none;
+  width: 88px; overflow: hidden;
+  border: 1px solid var(--deadline-line); border-radius: 10px; background: #fff;
+  box-shadow: 0 8px 16px -10px rgba(196, 80, 15, .5);
+  font-variant-numeric: tabular-nums;
 }
-.dates time { flex: 0 0 10.5em; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dates-what { color: var(--slate); }
-.dates li.is-next::before { border-color: var(--navy-900); background: var(--navy-900); box-shadow: 0 0 0 4px var(--frost); }
-.dates li.is-next .dates-what { color: var(--ink); font-weight: 600; }
-.dates li.is-past { color: var(--slate); }
-.dates li.is-past::before { border-color: var(--rule-strong); background: var(--rule-strong); }
-.dates-status {
-  padding: 3px 10px; border-radius: 999px;
-  background: var(--frost); color: var(--navy-900); font-size: .8125rem; font-weight: 600; white-space: nowrap;
+.deadline-month {
+  align-self: stretch; padding: 4px 0;
+  background: var(--deadline); color: #fff;
+  text-align: center; font-size: .875rem; font-weight: 650; letter-spacing: .02em;
 }
-.dates-status:empty { display: none; }
+.deadline-day { margin-top: 6px; color: var(--ink); font-size: 2.5rem; font-weight: 700; font-stretch: 105%; line-height: 1; }
+.deadline-year { margin: 4px 0 9px; color: var(--slate); font-size: .8125rem; font-weight: 600; }
+.deadline-info p { margin: 0; }
+.deadline-info .deadline-label { color: var(--deadline); font-size: 1.3125rem; font-weight: 650; line-height: 1.25; }
+.deadline-info .deadline-date { margin-top: 4px; }
+.deadline-count {
+  display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px;
+  background: var(--deadline-tint); color: var(--deadline-ink);
+  font-size: .8125rem; font-weight: 600; white-space: nowrap;
+}
+.deadline-count:empty { display: none; }
+@media (max-width: 480px) {
+  .deadline { gap: 16px; padding: 16px; }
+  .deadline-tile { width: 74px; }
+  .deadline-day { font-size: 2.125rem; }
+  .deadline-info .deadline-label { font-size: 1.125rem; }
+  .deadline-info .deadline-date { font-size: 1rem; }
+}
+.deadline.is-past { border-color: var(--rule); }
+.deadline.is-past .deadline-month { background: var(--slate); }
+.deadline.is-past .deadline-label { color: var(--slate); }
 
-/* The submission deadline is the date people must not miss: orange until it passes. */
-.dates li.dates-deadline:not(.is-past) time,
-.dates li.dates-deadline:not(.is-past) .dates-what { color: var(--deadline); font-weight: 650; }
-.dates li.dates-deadline:not(.is-past)::before {
-  border-color: var(--deadline); background: var(--deadline); box-shadow: 0 0 0 4px var(--deadline-tint);
-}
-.dates li.dates-deadline .dates-status { background: var(--deadline-tint); color: var(--deadline-ink); }
-
-@media (max-width: 560px) {
-  .dates time { flex-basis: 100%; }
-}
+.fine { margin: 14px 0 0; color: var(--slate); font-size: .9375rem; }
 
 /* If your paper is accepted: three benefits, read left to right ------------ */
 .perks {
@@ -522,45 +552,20 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .faq-list summary:hover { color: var(--link); }
 .faq-list details p { max-width: 70ch; margin: -4px 0 22px; padding-right: 38px; color: var(--slate); }
 
-/* Paper -------------------------------------------------------------------- */
-.paper-card { max-width: 760px; margin-inline: auto; text-align: center; }
-.paper-venue { margin-bottom: 10px; color: var(--mist); font-size: .9375rem; font-weight: 600; }
-.paper-title {
-  margin-bottom: 14px; color: #fff;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; font-stretch: 106%; line-height: 1.2;
-}
-.paper-authors { margin: 0; color: var(--body-on-dark); }
-.paper-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-
-/* Contact ------------------------------------------------------------------ */
-.section-contact { padding-block: clamp(64px, 8vw, 96px); }
+/* Contact: the navy band that ends the page -------------------------------- */
+.section-contact { padding-block: clamp(72px, 9vw, 104px) clamp(88px, 11vw, 128px); }
 .section-contact .section-head { margin-bottom: 22px; }
 .contact { text-align: center; }
-.contact p { margin: 0 0 16px; color: var(--slate); font-size: 1.125rem; }
-.contact-email {
+.contact p { margin: 0 0 18px; color: var(--body-on-dark); font-size: 1.125rem; }
+.section-contact a.contact-email {
   display: inline-flex; align-items: center; gap: 12px; padding-bottom: 4px;
-  border-bottom: 2px solid var(--rule-strong);
-  color: var(--ink); font-size: clamp(1.1875rem, 1rem + .7vw, 1.5rem); font-weight: 600;
+  border-bottom: 2px solid rgba(169, 188, 205, .4);
+  color: #fff; font-size: clamp(1.1875rem, 1rem + .7vw, 1.5rem); font-weight: 600;
   text-decoration: none; overflow-wrap: anywhere;
   transition: color .2s ease, border-color .2s ease;
 }
-.contact-email:hover { color: var(--link); border-color: var(--link); }
-.contact-email .icon { width: 24px; height: 24px; color: var(--navy-600); }
-
-/* Footer ------------------------------------------------------------------- */
-.site-footer { padding: 56px 0 44px; background: var(--navy-950); color: var(--mist); font-size: .9375rem; }
-.footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: start; }
-.footer-title { max-width: 34em; margin-bottom: 6px; color: #fff; font-size: 1.0625rem; font-weight: 600; }
-.footer-brand p:last-child { margin: 0; }
-.footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; }
-.footer-links a { color: #fff; font-weight: 500; text-decoration: none; }
-.footer-links a:hover { text-decoration: underline; }
-.credits { grid-column: 1 / -1; margin: 12px 0 0; padding-top: 20px; border-top: 1px solid rgba(169, 188, 205, .14); font-size: .875rem; }
-.credits a { color: var(--frost); }
-
-@media (max-width: 640px) {
-  .footer-inner { grid-template-columns: minmax(0, 1fr); }
-}
+.section-contact a.contact-email:hover { color: var(--link-on-dark); border-color: var(--link-on-dark); }
+.contact-email .icon { width: 24px; height: 24px; color: var(--mist); }
 
 .to-top {
   position: fixed; right: 20px; bottom: 20px; z-index: 40;
@@ -575,9 +580,14 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .to-top .icon { width: 22px; height: 22px; }
 
 /* --------------------------------------------------------------------------
-   Motion: one entrance for the hero, a title that changes as the page
-   scrolls, then movement that follows the content: the five themes arrive
-   together, and benefits and organizers arrive in order.
+   Motion. The hero enters once, then the page answers the scroll:
+   - hero: the photo and the text move at different speeds, and the title
+     lines turn light blue and lighter in turn;
+   - section heads: the heading rises and its three nodes link up;
+   - Figure 1 wipes in from the left; paragraphs, benefits, organizers and
+     questions arrive one after another; the five themes arrive together;
+   - the call's key sentence gets its highlighter stroke, and the deadline's
+     calendar page flips down.
    Active only with html.js-motion (set in <head>), so visitors without
    JavaScript or with reduced motion see the final state.
    -------------------------------------------------------------------------- */
@@ -587,6 +597,7 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 
 .js-motion .hero-media { animation: hero-fade 1.6s ease-out both; }
 .js-motion .hero-media img { animation: hero-settle 18s cubic-bezier(.16, .6, .25, 1) both; }
+.js-motion .hero-content { will-change: transform; }
 .js-motion .hero-content > * { animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; animation-delay: .35s; }
 .js-motion .hero-content > :nth-child(2) { animation-delay: .5s; }
 .js-motion .hero-content > :nth-child(3) { animation-delay: .65s; }
@@ -601,23 +612,93 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
   .js-motion .hero-line { font-weight: calc(600 - 200 * var(--lp)); }
 }
 
-/* Themes: all five rise together, since none comes first. */
-.js-motion [data-reveal="together"] > * {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+/* Section heads: the heading rises, the line draws, the nodes pop on it. */
+.js-motion [data-reveal="head"] h2,
+.js-motion [data-reveal="head"] > p {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
 }
-.js-motion [data-reveal="together"].in-view > * { opacity: 1; transform: none; }
+.js-motion [data-reveal="head"] > p { transition-delay: .25s; }
+.js-motion [data-reveal="head"] .head-mark path {
+  stroke-dasharray: 42; stroke-dashoffset: 42;
+  transition: stroke-dashoffset .7s cubic-bezier(.5, 0, .3, 1) .25s;
+}
+.js-motion [data-reveal="head"] .head-mark circle {
+  transform: scale(0); transform-box: fill-box; transform-origin: center;
+  transition: transform .5s cubic-bezier(.3, 1.7, .5, 1) .2s;
+}
+.js-motion [data-reveal="head"] .head-mark circle:nth-of-type(2) { transition-delay: .55s; }
+.js-motion [data-reveal="head"] .head-mark circle:nth-of-type(3) { transition-delay: .9s; }
+.js-motion [data-reveal="head"].in-view h2,
+.js-motion [data-reveal="head"].in-view > p { opacity: 1; transform: none; }
+.js-motion [data-reveal="head"].in-view .head-mark path { stroke-dashoffset: 0; }
+.js-motion [data-reveal="head"].in-view .head-mark circle { transform: none; }
 
-/* Groups: benefits and organizers arrive one after another. */
+/* One element rises. */
+.js-motion [data-reveal="rise"] {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.js-motion [data-reveal="rise"].in-view { opacity: 1; transform: none; }
+
+/* Figure 1 wipes in from the left. */
+.js-motion [data-reveal="wipe"] {
+  clip-path: inset(0 100% 0 0 round var(--r-l));
+  transition: clip-path 1.3s cubic-bezier(.65, 0, .35, 1);
+}
+.js-motion [data-reveal="wipe"].in-view { clip-path: inset(0 0 0 0 round var(--r-l)); }
+
+/* Groups: paragraphs, benefits, organizers and questions arrive in order. */
 .js-motion [data-reveal="stagger"] > * {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: calc(var(--i, 0) * 80ms);
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .7s ease, transform .85s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
 .js-motion [data-reveal="stagger"].in-view > * { opacity: 1; transform: none; }
 
+/* Badges and photos pop as their item arrives. */
+.js-motion .perks[data-reveal] .perk-badge,
+.js-motion .people-organizers[data-reveal] .avatar {
+  transform: scale(.55);
+  transition: transform .8s cubic-bezier(.3, 1.45, .5, 1);
+  transition-delay: calc(var(--i, 0) * 90ms + .15s);
+}
+.js-motion .perks[data-reveal].in-view .perk-badge,
+.js-motion .people-organizers[data-reveal].in-view .avatar { transform: none; }
+
+/* Themes: all five rise together, since none comes first; their badges pop. */
+.js-motion [data-reveal="together"] > * {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .8s ease, transform 1s cubic-bezier(.2, .7, .2, 1);
+}
+.js-motion [data-reveal="together"] .theme-badge {
+  transform: scale(.3);
+  transition: transform .8s cubic-bezier(.3, 1.5, .5, 1) .35s;
+}
+.js-motion [data-reveal="together"].in-view > * { opacity: 1; transform: none; }
+.js-motion [data-reveal="together"].in-view .theme-badge { transform: none; }
+
+/* Call for proposals: the highlighter sweeps across the key sentence. */
+.js-motion .cfp-text .hl {
+  background-size: 0% 66%;
+  transition: background-size 1.2s cubic-bezier(.65, 0, .35, 1) .55s;
+}
+.js-motion .cfp-text.in-view .hl { background-size: 100% 66%; }
+
+/* Deadline: the box rises and its calendar page flips down. */
+.js-motion [data-reveal="flip"] {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.js-motion [data-reveal="flip"] .deadline-tile {
+  transform: perspective(420px) rotateX(-90deg); transform-origin: 50% 0;
+  transition: transform 1s cubic-bezier(.25, 1.4, .45, 1) .35s;
+}
+.js-motion [data-reveal="flip"].in-view { opacity: 1; transform: none; }
+.js-motion [data-reveal="flip"].in-view .deadline-tile { transform: perspective(420px) rotateX(0); }
+
 /* --------------------------------------------------------------------------
-   Motion and print
+   Reduced motion and print
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -626,10 +707,11 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 
 @media print {
   .site-header, .hero-media, .hero::after, .to-top, .hero-actions { display: none; }
-  .js-motion * { opacity: 1 !important; transform: none !important; }
+  .js-motion * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .hero { min-height: 0; padding: 24px 0; background: #fff; color: #000; }
   .hero-title, .hero-line, .hero-when span:first-child { color: #000 !important; }
-  .section-dark, .section-cfp { background: #fff; color: #000; }
-  .section-dark h2, .section-dark p, .section-cfp h2, .cfp-intro p, .paper-title, .prose strong { color: #000 !important; }
-  .cfp { box-shadow: none; padding: 0; }
+  .hero-credit { position: static; text-align: left; color: #000; }
+  .section-dark { background: #fff; color: #000; }
+  .section-dark h2, .section-dark h3, .section-dark h4, .section-dark p,
+  .prose strong, .section-contact a.contact-email { color: #000 !important; }
 }

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <script>
     /* Turn on entrance and scroll motion before first paint, unless the visitor
        prefers reduced motion. If main.js never runs, show everything. */
@@ -62,8 +62,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Sections">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#themes">Themes</a></li>
+          <li><a href="#about">About our workshop</a></li>
           <li><a href="#cfp">Call for proposals</a></li>
           <li><a href="#organizers">Organizers</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -71,7 +70,7 @@
         </ul>
       </nav>
 
-      <a class="btn-arxiv" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">arXiv</a>
+      <a class="btn-proposal" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">Read our workshop proposal</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -99,122 +98,107 @@
       <div class="hero-actions">
         <a class="btn btn-light" href="#cfp">Call for proposals</a>
         <a class="btn btn-outline-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read our workshop proposal on arXiv for more details
+          <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read our workshop proposal
         </a>
       </div>
     </div>
+    <p class="hero-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:PittsburghfromWestCarsonSt.jpg">Downtown Pittsburgh from West Carson Street</a> by Jiuguang Wang, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
   </section>
 
   <main id="main">
 
-    <!-- About -->
+    <!-- About our workshop, with the five themes on the same navy page -->
     <section class="section section-dark section-about" id="about">
       <div class="container">
-        <header class="section-head">
-          <h2>About the workshop</h2>
+        <header class="section-head" data-reveal="head">
+          <h2>About our workshop</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
-        <figure class="figure-card">
+        <figure class="figure-card" data-reveal="wipe">
           <img src="assets/img/figure1-2000.jpg" srcset="assets/img/figure1-1000.jpg 1000w, assets/img/figure1-2000.jpg 2000w" sizes="(min-width: 1184px) 1076px, 92vw" width="2000" height="585" loading="lazy" decoding="async"
             alt="Two-panel illustration. Left, design fragmentation: wearables, phones, and smart speakers send data separately to the patient and caregiver and to the provider team, with a broken link between the two groups. Problems are labeled: AI answers not verified, data captured but not reviewed, caregivers can be left out, patients have more burden, and data not reaching the right person. Right, connected care pathway: multimodal data flows into a shared, secured hub that links patient, caregiver, and provider team in both directions.">
           <figcaption><strong>Figure 1.</strong> Remote care design today (left) and the connected care pathway this workshop works toward (right).</figcaption>
         </figure>
 
-        <div class="prose">
+        <div class="prose" data-reveal="stagger">
           <p>Remote patient care requires patients, caregivers, and clinicians to coordinate while the patient is at home. HCI researchers have built wearables, phone-based sensing, and conversational agents for this care, but each often addresses a single stage of the care pathway, with limited consideration of how its output reaches the next person who must act on it. We call this pattern <strong>design fragmentation</strong>.</p>
           <p>Advances in AI and multimodal sensing risk repeating it at greater scale: more data with no guarantee that it reaches the right person, and more AI responses, few of them integrated into clinical workflows. This workshop sets a design agenda for remote care technologies that span the full pathway, from data collection through clinical interpretation to coordinated action.</p>
+        </div>
+
+        <!-- Five parallel themes: none comes before another -->
+        <div class="themes-block" id="themes">
+          <h3 class="themes-title" data-reveal="rise">Five themes we want to discuss</h3>
+          <ul class="themes" data-reveal="together">
+            <li class="theme" id="theme-1">
+              <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
+              <h4>Balancing data richness against downstream burden</h4>
+              <p>Each added modality enriches the clinical picture but increases patient effort and clinical review work.</p>
+            </li>
+            <li class="theme" id="theme-2">
+              <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-chat-ai"/></svg></span>
+              <h4>Weighing the adoption and risks of patient-facing AI</h4>
+              <p>AI can answer patients when clinicians are unavailable, but its outputs can be harmful or misaligned with clinical workflows.</p>
+            </li>
+            <li class="theme" id="theme-3">
+              <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
+              <h4>Turning multimodal data into actionable understanding</h4>
+              <p>Nurses, physicians, and caregivers each need the data in a form matched to their role.</p>
+            </li>
+            <li class="theme" id="theme-4">
+              <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-hub"/></svg></span>
+              <h4>Coordinating roles and handoffs across care stakeholders</h4>
+              <p>Coordination fails when no one knows who should act, and most systems overlook caregivers.</p>
+            </li>
+            <li class="theme" id="theme-5">
+              <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-home-lock"/></svg></span>
+              <h4>Governing health data in shared homes</h4>
+              <p>Several people share one system at home, yet consent rarely extends beyond the device owner.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Themes: five parallel topics, none comes before another -->
-    <section class="section section-tint" id="themes">
+    <!-- Call for proposals -->
+    <section class="section" id="cfp">
       <div class="container">
-        <header class="section-head">
-          <h2>Five themes we want to discuss</h2>
-          <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-        </header>
-
-        <ul class="themes" data-reveal="together">
-          <li class="theme" id="theme-1">
-            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
-            <h3>Balancing data richness against downstream burden</h3>
-            <p>Each added modality enriches the clinical picture but increases patient effort and clinical review work.</p>
-          </li>
-          <li class="theme" id="theme-2">
-            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-chat-ai"/></svg></span>
-            <h3>Weighing the adoption and risks of patient-facing AI</h3>
-            <p>AI can answer patients when clinicians are unavailable, but its outputs can be harmful or misaligned with clinical workflows.</p>
-          </li>
-          <li class="theme" id="theme-3">
-            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
-            <h3>Turning multimodal data into actionable understanding</h3>
-            <p>Nurses, physicians, and caregivers each need the data in a form matched to their role.</p>
-          </li>
-          <li class="theme" id="theme-4">
-            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-hub"/></svg></span>
-            <h3>Coordinating roles and handoffs across care stakeholders</h3>
-            <p>Coordination fails when no one knows who should act, and most systems overlook caregivers.</p>
-          </li>
-          <li class="theme" id="theme-5">
-            <span class="theme-badge" aria-hidden="true"><svg class="icon"><use href="#i-home-lock"/></svg></span>
-            <h3>Governing health data in shared homes</h3>
-            <p>Several people share one system at home, yet consent rarely extends beyond the device owner.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Call for proposals: its own color, so it stands out from every other section -->
-    <section class="section section-cfp" id="cfp">
-      <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal="head">
           <h2>Call for proposals</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
-        <div class="cfp-intro">
-          <p>Multimodal remote care technologies, such as wearables, smartphone tools, and conversational agents, are expanding rapidly, but each is typically designed for one stage of the care pathway without accounting for how its output reaches the next person who must act on it. This in-person workshop brings together HCI researchers, designers, and practitioners to develop a shared design agenda that connects these fragmented efforts into coherent care pathways.</p>
-          <p>We welcome 2–4 page position papers or case studies (ACM single-column format, references excluded). Submissions may address any aspect of multimodal interaction design for remote patient care, including balancing data richness against downstream burden, patient-facing AI adoption and risks, turning data into role-specific understanding, coordinating handoffs across care stakeholders, or governing health data in shared homes. At least two program committee members will review each submission. Accepted work will appear on the workshop website and in non-archival arXiv proceedings.</p>
-        </div>
-
         <div class="cfp">
-          <h3>What to submit</h3>
-          <ul class="plain-list">
-            <li><strong>Position paper:</strong> 2–4 pages on any aspect of multimodal interaction design for remote patient care, such as the <a href="#themes">five themes</a>.</li>
-            <li><strong>Case study:</strong> 2–4 pages describing a remote care situation, the technology involved, and the challenges that arose.</li>
-          </ul>
-          <p class="cfp-note">Use the <a href="https://chi2027.acm.org/chi-publication-formats/">ACM single-column template</a>. References do not count toward the page limit.</p>
+          <div class="cfp-text" data-reveal="stagger">
+            <p>Multimodal remote care technologies, such as wearables, smartphone tools, and conversational agents, are expanding rapidly, but each is typically designed for one stage of the care pathway without accounting for how its output reaches the next person who must act on it. This in-person workshop brings together HCI researchers, designers, and practitioners to develop a shared design agenda that connects these fragmented efforts into coherent care pathways.</p>
+            <p><mark class="hl">We welcome 2–4 page position papers or case studies</mark> (<a href="https://chi2027.acm.org/chi-publication-formats/">ACM single-column format</a>, references excluded). Submissions may address any aspect of multimodal interaction design for remote patient care, including balancing data richness against downstream burden, patient-facing AI adoption and risks, turning data into role-specific understanding, coordinating handoffs across care stakeholders, or governing health data in shared homes. At least three workshop organizers will review each submission. Accepted work will appear on the workshop website and in non-archival arXiv proceedings.</p>
+          </div>
 
           <h3>How to submit</h3>
-          <p class="cfp-submit">Email your proposal as a PDF to <a href="mailto:zhao.mengl@northeastern.edu?subject=CHI%202027%20workshop%20proposal">zhao.mengl@northeastern.edu</a>.</p>
+          <p>Email your proposal as a PDF to <a href="mailto:zhao.mengl@northeastern.edu?subject=CHI%202027%20workshop%20proposal">zhao.mengl@northeastern.edu</a>.</p>
 
           <h3 id="dates">Key dates</h3>
-          <ol class="dates">
-            <li class="dates-deadline" data-until="2027-02-13T11:59:59Z">
-              <time datetime="2027-02-12">February 12, 2027</time>
-              <span class="dates-what">Submission deadline</span>
-              <span class="dates-status" data-countdown></span>
-            </li>
-            <li data-until="2027-03-13T11:59:59Z">
-              <time datetime="2027-03-12">March 12, 2027</time>
-              <span class="dates-what">Authors notified of acceptance</span>
-            </li>
-            <li data-until="2027-05-15T04:00:00Z">
-              <time datetime="2027-05-10">May 10–14, 2027</time>
-              <span class="dates-what">Workshop at CHI 2027 (day to be announced)</span>
-            </li>
-          </ol>
+          <div class="deadline" data-reveal="flip">
+            <div class="deadline-tile" aria-hidden="true">
+              <span class="deadline-month">Feb</span>
+              <span class="deadline-day">12</span>
+              <span class="deadline-year">2027</span>
+            </div>
+            <div class="deadline-info">
+              <p class="deadline-label">Submission deadline</p>
+              <p class="deadline-date"><time datetime="2027-02-12">Friday, February 12, 2027</time></p>
+              <span class="deadline-count" data-countdown></span>
+            </div>
+          </div>
           <p class="fine">All deadlines are <a href="https://time.is/Anywhere_on_Earth">Anywhere on Earth</a> (AoE).</p>
         </div>
       </div>
     </section>
 
     <!-- If your paper is accepted -->
-    <section class="section" id="accepted" data-nav="cfp">
+    <section class="section section-tint" id="accepted" data-nav="cfp">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal="head">
           <h2>If your paper is accepted</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
@@ -240,9 +224,9 @@
     </section>
 
     <!-- Organizers -->
-    <section class="section section-tint" id="organizers">
+    <section class="section" id="organizers">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal="head">
           <h2>Organizers</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
@@ -261,8 +245,8 @@
             <span class="person-aff">Northeastern University</span>
           </li>
           <li>
-            <span class="avatar" aria-hidden="true">ZJ</span>
-            <span class="person-name">Zhihan Jiang</span>
+            <img class="avatar" src="assets/img/organizers/zhihan_jiang.jpg" alt="" width="160" height="160" loading="lazy">
+            <a class="person-name" href="https://zhihanjiang.com/">Zhihan Jiang</a>
             <span class="person-role">Postdoctoral research scientist</span>
             <span class="person-aff">Columbia University</span>
           </li>
@@ -295,22 +279,22 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-tint" id="faq">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal="head">
           <h2>FAQ</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
           <p>Common questions from prospective authors and participants.</p>
         </header>
 
-        <div class="faq-list">
+        <div class="faq-list" data-reveal="stagger">
           <details>
             <summary>What is the workshop format?</summary>
             <p>Two 90-minute sessions in person at CHI 2027. Session 1 has a keynote, a panel, and highlight talks; Session 2 is hands-on design at theme tables. A coffee break with posters comes in between.</p>
           </details>
           <details>
             <summary>How are submissions reviewed?</summary>
-            <p>At least two program committee members review each submission.</p>
+            <p>At least three workshop organizers will review each submission.</p>
           </details>
           <details>
             <summary>Will accepted papers be published?</summary>
@@ -330,42 +314,21 @@
           </details>
           <details>
             <summary>What happens after the workshop?</summary>
-            <p>The organizers will lead a white paper on the outcomes, and participants who want to contribute can join as co-authors.</p>
+            <p>The organizers will write a white paper on the workshop’s outcomes. Participants with accepted papers will have the chance to join as co-authors.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Paper -->
-    <section class="section section-dark" id="paper">
+    <!-- Contact: the last thing on the page -->
+    <section class="section section-dark section-contact" id="contact">
       <div class="container">
-        <header class="section-head">
-          <h2>The workshop proposal</h2>
-          <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
-        </header>
-
-        <div class="paper-card">
-          <p class="paper-venue">CHI EA ’27, Pittsburgh, PA, USA</p>
-          <h3 class="paper-title">A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies</h3>
-          <p class="paper-authors">Menglin Zhao, Jingfei Huang, Zhihan Jiang, Wanda Pratt, Xuhai Xu, Zhan Zhang, and Dakuo Wang</p>
-          <div class="paper-actions">
-            <a class="btn btn-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read our workshop proposal on arXiv for more details
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section-tint section-contact" id="contact">
-      <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal="head">
           <h2>Contact</h2>
           <svg class="head-mark" aria-hidden="true"><use href="#i-nodes"/></svg>
         </header>
 
-        <div class="contact">
+        <div class="contact" data-reveal="rise">
           <p>Questions about the workshop or your proposal? Email Menglin Zhao.</p>
           <a class="contact-email" href="mailto:zhao.mengl@northeastern.edu">
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>zhao.mengl@northeastern.edu
@@ -375,23 +338,8 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <p class="footer-title">A Multimodal Interaction Design Agenda for Future Remote Patient Care Technologies</p>
-        <p>ACM CHI 2027 Workshop, May 10–14, 2027, Pittsburgh, PA, USA</p>
-      </div>
-      <ul class="footer-links">
-        <li><a href="https://arxiv.org/abs/2612.15872">arXiv</a></li>
-        <li><a href="https://chi2027.acm.org/">CHI 2027</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <p class="credits">Layout adapted from the <a href="https://chi26workshop-human-agent-collaboration.hailab.io/">CHI 2026 Workshop on Human-Agent Collaboration</a> website. Header photo: <a href="https://commons.wikimedia.org/wiki/File:PittsburghfromWestCarsonSt.jpg">Downtown Pittsburgh from West Carson Street</a> by Jiuguang Wang, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, via Wikimedia Commons.</p>
-    </div>
-  </footer>
-
   <a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 
-  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>
