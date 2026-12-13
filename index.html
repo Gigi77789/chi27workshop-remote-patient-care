@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=Hubot+Sans:wdth,wght@100..125,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
   <script>
     /* Turn on entrance and scroll motion before first paint, unless the visitor
        prefers reduced motion. If main.js never runs, show everything. */
@@ -70,7 +70,9 @@
         </ul>
       </nav>
 
-      <a class="btn-proposal" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">Read our workshop proposal</a>
+      <a class="btn-proposal" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read our workshop proposal
+      </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -91,10 +93,7 @@
         <span class="hero-line" style="--line: 1">Design Agenda for Future</span>
         <span class="hero-line" style="--line: 2">Remote Patient Care Technologies</span>
       </h1>
-      <p class="hero-when">
-        <span>ACM CHI 2027 Workshop</span>
-        <span>May 10–14, 2027, Pittsburgh, PA, USA</span>
-      </p>
+      <p class="hero-when">ACM CHI 2027 Workshop</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="#cfp">Call for proposals</a>
         <a class="btn btn-outline-light" href="https://arxiv.org/abs/2612.15872" target="_blank" rel="noopener">
@@ -177,19 +176,8 @@
           <h3>How to submit</h3>
           <p>Email your proposal as a PDF to <a href="mailto:zhao.mengl@northeastern.edu?subject=CHI%202027%20workshop%20proposal">zhao.mengl@northeastern.edu</a>.</p>
 
-          <h3 id="dates">Key dates</h3>
-          <div class="deadline" data-reveal="flip">
-            <div class="deadline-tile" aria-hidden="true">
-              <span class="deadline-month">Feb</span>
-              <span class="deadline-day">12</span>
-              <span class="deadline-year">2027</span>
-            </div>
-            <div class="deadline-info">
-              <p class="deadline-label">Submission deadline</p>
-              <p class="deadline-date"><time datetime="2027-02-12">Friday, February 12, 2027</time></p>
-              <span class="deadline-count" data-countdown></span>
-            </div>
-          </div>
+          <h3 id="dates">Submission deadline</h3>
+          <p data-reveal="mark"><mark class="hl"><time datetime="2027-02-12">February 12, 2027</time></mark></p>
           <p class="fine">All deadlines are <a href="https://time.is/Anywhere_on_Earth">Anywhere on Earth</a> (AoE).</p>
         </div>
       </div>
@@ -340,6 +328,6 @@
 
   <a class="to-top" href="#top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 
-  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/main.js?v=8" defer></script>
 </body>
 </html>

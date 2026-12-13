@@ -40,16 +40,13 @@
   --theme-4: #d28e05;
   --theme-5: #e24d8b;
 
-  /* Submission deadline: a darker orange that keeps 4.5:1 contrast on white */
-  --deadline: #c4500f;
-  --deadline-ink: #b84a10;
-  --deadline-tint: #FEF3EC;
-  --deadline-line: #EFCDB8;
-
-  /* Highlighter for the one sentence authors must not miss */
+  /* Highlighter for what authors must not miss: the paper types and the deadline */
   --marker: #FFE07A;
 
   --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Display type for the hero title and section heads: Hubot Sans, an
+     engineered, wide grotesque. Set it back to var(--font) to return to Archivo. */
+  --font-display: "Hubot Sans", var(--font);
 
   --container: 1120px;
   --wide: 1360px;
@@ -184,12 +181,13 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 .btn-proposal {
-  display: inline-flex; align-items: center; flex: none; height: 38px; padding: 0 18px;
+  display: inline-flex; align-items: center; gap: 8px; flex: none; height: 38px; padding: 0 18px 0 15px;
   border: 1px solid rgba(232, 240, 246, .42); border-radius: 999px;
   color: #fff; font-weight: 600; font-size: .9375rem; white-space: nowrap; text-decoration: none;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 .btn-proposal:hover { background: #fff; border-color: #fff; color: var(--navy-950); }
+.btn-proposal .icon { width: 18px; height: 18px; }
 
 .nav-toggle { display: none; }
 
@@ -229,6 +227,10 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 560px) {
   .brand-text { display: none; }
   .btn-proposal { height: 36px; padding: 0 14px; font-size: .875rem; }
+}
+@media (max-width: 374px) {
+  .btn-proposal { gap: 0; padding: 0 12px; }
+  .btn-proposal .icon { display: none; }
 }
 @media (max-width: 339px) {
   .btn-proposal { display: none; }
@@ -290,12 +292,13 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 /* Three set lines on tablets and up. --title-fit is the hero's width divided
-   by the font size; the longest line needs 18.3, so 21.5 leaves it about 85%
-   of the hero's width. */
+   by the font size. In Hubot Sans at 120% width the longest line needs 19.0,
+   so 22.35 leaves it about 85% of the hero's width. (Archivo at 112%: 21.5.) */
 .hero-title {
-  --title-fit: 21.5;
+  --title-fit: 22.35;
   font-size: clamp(1.875rem, calc(100cqi / var(--title-fit)), 4.75rem);
-  line-height: 1.1; font-weight: 600; font-stretch: 112%;
+  font-family: var(--font-display);
+  line-height: 1.1; font-weight: 600; font-stretch: 120%;
   letter-spacing: .005em; color: #fff;
   text-shadow: 0 2px 30px rgba(11, 26, 43, .55);
 }
@@ -304,24 +307,22 @@ ul, ol { margin: 0; padding: 0; }
 }
 /* Phones cannot fit three lines at a readable size, so the title wraps. */
 @media (max-width: 767px) {
-  .hero-title { font-size: clamp(1.75rem, 8vw, 2.125rem); font-stretch: 108%; }
+  .hero-title { font-size: clamp(1.75rem, 8vw, 2.125rem); font-stretch: 110%; }
 }
 
 .hero-when {
-  display: flex; flex-direction: column; gap: 4px;
-  margin: 28px 0 0;
+  margin: 28px 0 0; color: #fff; font-weight: 600; letter-spacing: .02em;
   font-size: clamp(1.0625rem, .95rem + .45vw, 1.3125rem); line-height: 1.45;
   text-shadow: 0 1px 16px rgba(11, 26, 43, .6);
 }
-.hero-when span:first-child { color: #fff; font-weight: 600; letter-spacing: .02em; }
 
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
 
 /* Photo credit, required by the photo's CC BY-SA license */
 .hero-credit {
-  position: absolute; right: var(--gutter); bottom: 14px; left: var(--gutter);
-  margin: 0; text-align: right;
-  color: rgba(169, 188, 205, .8); font-size: .75rem; line-height: 1.4;
+  position: absolute; right: var(--gutter); bottom: 16px; left: var(--gutter);
+  margin: 0; text-align: center;
+  color: rgba(169, 188, 205, .85); font-size: .875rem; line-height: 1.45;
 }
 .hero-credit a { color: inherit; }
 .hero-credit a:hover { color: #fff; }
@@ -337,8 +338,9 @@ main { overflow-x: clip; }
 
 .section-head { max-width: 720px; margin: 0 auto clamp(40px, 6vw, 64px); text-align: center; }
 .section-head h2 {
+  font-family: var(--font-display);
   font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.5rem);
-  line-height: 1.15; font-weight: 600; font-stretch: 108%; letter-spacing: 0;
+  line-height: 1.15; font-weight: 600; font-stretch: 112%; letter-spacing: 0;
 }
 .section-dark h2,
 .section-dark h3,
@@ -382,7 +384,8 @@ main { overflow-x: clip; }
 .themes-block { margin-top: clamp(88px, 11vw, 136px); }
 .themes-title {
   margin-bottom: clamp(40px, 5.5vw, 60px); text-align: center;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-stretch: 108%; line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-stretch: 112%; line-height: 1.2;
 }
 
 /* Five equal columns with no numbers or connecting line, because the themes
@@ -420,7 +423,7 @@ main { overflow-x: clip; }
 }
 
 /* Call for proposals: white after the navy pages above. One column: the call,
-   how to submit, and the deadline in its own box. ------------------------- */
+   how to submit, and the submission deadline. ----------------------------- */
 .cfp { max-width: 760px; margin-inline: auto; }
 .cfp-text p,
 .cfp h3 + p { font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.75; }
@@ -433,47 +436,6 @@ main { overflow-x: clip; }
   padding: 0 .12em; color: var(--ink); font-weight: 650;
   background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 66%;
 }
-
-/* The deadline box: a calendar page beside what is due */
-.deadline {
-  display: flex; align-items: center; gap: clamp(18px, 3vw, 26px);
-  max-width: 520px; padding: 18px 24px 18px 18px;
-  border: 1px solid var(--deadline-line); border-radius: var(--r-l);
-  background: var(--paper);
-}
-.deadline-tile {
-  display: flex; flex-direction: column; align-items: center; flex: none;
-  width: 88px; overflow: hidden;
-  border: 1px solid var(--deadline-line); border-radius: 10px; background: #fff;
-  box-shadow: 0 8px 16px -10px rgba(196, 80, 15, .5);
-  font-variant-numeric: tabular-nums;
-}
-.deadline-month {
-  align-self: stretch; padding: 4px 0;
-  background: var(--deadline); color: #fff;
-  text-align: center; font-size: .875rem; font-weight: 650; letter-spacing: .02em;
-}
-.deadline-day { margin-top: 6px; color: var(--ink); font-size: 2.5rem; font-weight: 700; font-stretch: 105%; line-height: 1; }
-.deadline-year { margin: 4px 0 9px; color: var(--slate); font-size: .8125rem; font-weight: 600; }
-.deadline-info p { margin: 0; }
-.deadline-info .deadline-label { color: var(--deadline); font-size: 1.3125rem; font-weight: 650; line-height: 1.25; }
-.deadline-info .deadline-date { margin-top: 4px; }
-.deadline-count {
-  display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px;
-  background: var(--deadline-tint); color: var(--deadline-ink);
-  font-size: .8125rem; font-weight: 600; white-space: nowrap;
-}
-.deadline-count:empty { display: none; }
-@media (max-width: 480px) {
-  .deadline { gap: 16px; padding: 16px; }
-  .deadline-tile { width: 74px; }
-  .deadline-day { font-size: 2.125rem; }
-  .deadline-info .deadline-label { font-size: 1.125rem; }
-  .deadline-info .deadline-date { font-size: 1rem; }
-}
-.deadline.is-past { border-color: var(--rule); }
-.deadline.is-past .deadline-month { background: var(--slate); }
-.deadline.is-past .deadline-label { color: var(--slate); }
 
 .fine { margin: 14px 0 0; color: var(--slate); font-size: .9375rem; }
 
@@ -586,8 +548,8 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
    - section heads: the heading rises and its three nodes link up;
    - Figure 1 wipes in from the left; paragraphs, benefits, organizers and
      questions arrive one after another; the five themes arrive together;
-   - the call's key sentence gets its highlighter stroke, and the deadline's
-     calendar page flips down.
+   - in the call, a highlighter sweeps across the paper types and the
+     submission deadline.
    Active only with html.js-motion (set in <head>), so visitors without
    JavaScript or with reduced motion see the final state.
    -------------------------------------------------------------------------- */
@@ -678,24 +640,13 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 .js-motion [data-reveal="together"].in-view > * { opacity: 1; transform: none; }
 .js-motion [data-reveal="together"].in-view .theme-badge { transform: none; }
 
-/* Call for proposals: the highlighter sweeps across the key sentence. */
-.js-motion .cfp-text .hl {
+/* Call for proposals: the highlighter sweeps across what authors must not miss. */
+.js-motion [data-reveal] .hl {
   background-size: 0% 66%;
   transition: background-size 1.2s cubic-bezier(.65, 0, .35, 1) .55s;
 }
-.js-motion .cfp-text.in-view .hl { background-size: 100% 66%; }
-
-/* Deadline: the box rises and its calendar page flips down. */
-.js-motion [data-reveal="flip"] {
-  opacity: 0; transform: translateY(30px);
-  transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
-}
-.js-motion [data-reveal="flip"] .deadline-tile {
-  transform: perspective(420px) rotateX(-90deg); transform-origin: 50% 0;
-  transition: transform 1s cubic-bezier(.25, 1.4, .45, 1) .35s;
-}
-.js-motion [data-reveal="flip"].in-view { opacity: 1; transform: none; }
-.js-motion [data-reveal="flip"].in-view .deadline-tile { transform: perspective(420px) rotateX(0); }
+.js-motion [data-reveal].in-view .hl { background-size: 100% 66%; }
+.js-motion [data-reveal="mark"] .hl { transition-delay: .2s; }
 
 /* --------------------------------------------------------------------------
    Reduced motion and print
@@ -709,8 +660,8 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
   .site-header, .hero-media, .hero::after, .to-top, .hero-actions { display: none; }
   .js-motion * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .hero { min-height: 0; padding: 24px 0; background: #fff; color: #000; }
-  .hero-title, .hero-line, .hero-when span:first-child { color: #000 !important; }
-  .hero-credit { position: static; text-align: left; color: #000; }
+  .hero-title, .hero-line, .hero-when { color: #000 !important; }
+  .hero-credit { position: static; color: #000; }
   .section-dark { background: #fff; color: #000; }
   .section-dark h2, .section-dark h3, .section-dark h4, .section-dark p,
   .prose strong, .section-contact a.contact-email { color: #000 !important; }

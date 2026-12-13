@@ -2,25 +2,10 @@
 (() => {
   "use strict";
 
-  const DEADLINE = "2027-02-13T11:59:59Z"; // February 12, 2027, 23:59 AoE (UTC-12)
   const WIDE_NAV = "(min-width: 1140px)"; // keep in step with the header breakpoint in style.css
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
-  /* Submission deadline: countdown chip, and a muted box once it has passed */
-  function setupDeadline() {
-    const remaining = Date.parse(DEADLINE) - Date.now();
-    const days = Math.floor(remaining / 864e5);
-    let label = "";
-    if (remaining > 0) {
-      if (days >= 2) label = `${days} days left`;
-      else if (days === 1) label = "1 day left";
-      else label = "Last day";
-    }
-    $$("[data-countdown]").forEach((el) => (el.textContent = label));
-    $$(".deadline").forEach((box) => box.classList.toggle("is-past", remaining <= 0));
-  }
 
   /* Header, mobile menu, scroll spy ----------------------------------------- */
   function setupHeader() {
@@ -140,7 +125,6 @@
     update();
   }
 
-  setupDeadline();
   setupHeader();
   setupMotion();
 })();
