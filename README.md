@@ -25,7 +25,8 @@ Then open http://localhost:8801/.
 | --- | --- |
 | arXiv link | https://arxiv.org/abs/2612.15872, written into `index.html` twice: the header button and the hero button, both labeled "Read our workshop proposal" |
 | Submission deadline | The highlighted date under "Submission deadline" in `#cfp` (`#dates` in `index.html`). Deadlines are Anywhere on Earth (AoE = UTC−12) |
-| How to submit | Proposals are emailed to the address in `#cfp`; the same address is in `#contact` |
+| How to submit | Proposals are emailed to the address in `#cfp` |
+| Contact email | `#contact` shows the organizers' Google group, chi27remotecare@googlegroups.com. Keep the `<wbr>` after the @ so very narrow phones break the address there; the phone font size in `style.css` is tuned to this address's length |
 | Organizer photos | Square images in `assets/img/organizers/`. Photos of Wanda Pratt, Xuhai Xu, Zhan Zhang, and Zhihan Jiang come from their own pages (UW iSchool, orsonxu.com, webpage.pace.edu, zhihanjiang.com) |
 | Hero title | Three `.hero-line` spans, one per line on tablets and up; phones let it wrap. `--title-fit` in `style.css` is the hero's width divided by the font size. In Hubot Sans at 120% width the longest line needs 19.0, so 22.35 leaves it about 85% of the width. Measure again if the title or font changes |
 | Display font | Hubot Sans for the hero title and section heads (`--font-display` in `style.css`); Archivo for everything else. To go back to Archivo, set `--font-display: var(--font)`, the hero title's `font-stretch` to 112%, and `--title-fit` to 21.5. Commit `be8bc70` is the last version in Archivo |

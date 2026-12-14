@@ -528,6 +528,15 @@ a.person-name:hover { color: var(--link); text-decoration: underline; }
 }
 .section-contact a.contact-email:hover { color: var(--link-on-dark); border-color: var(--link-on-dark); }
 .contact-email .icon { width: 24px; height: 24px; color: var(--mist); }
+/* Phones: shrink the group address just enough to stay on one line. Below 340px the mail icon
+   steps aside; anything narrower than about 300px breaks the address after the @ (the <wbr> in the HTML). */
+@media (max-width: 480px) {
+  .section-contact a.contact-email { gap: 8px; font-size: max(.9375rem, min(1.1875rem, calc((100vw - 68px) / 18))); }
+  .contact-email .icon { width: 20px; height: 20px; }
+}
+@media (max-width: 339px) {
+  .contact-email .icon { display: none; }
+}
 
 .to-top {
   position: fixed; right: 20px; bottom: 20px; z-index: 40;
